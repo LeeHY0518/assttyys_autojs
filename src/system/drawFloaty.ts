@@ -4,15 +4,14 @@
  * 3. 绘制多点找色命中区域(script.js)
  * 2. 绘制点击区域与实际点击点(helperBridge.js)
  */
-// ==================== 调试绘制开关（改这里即可，改完重新打包） ====================
-// clickWhenDrawing：显示框时脚本是否执行点击
-//   false = 显示框 + 不点击（只显示模式，界面停住，方便校准取点）—— 默认
-//   true  = 显示框 + 脚本正常点击（边看边跑）
-export const clickWhenDrawing = false;
-// ==================================================================================
+// 调试绘制时是否执行点击（由设置项 click_when_drawing 控制，默认 false=只显示框不点击）
+// 不要直接改这里：在设置界面「调试绘制」下的「绘制时允许点击」开关切换即可。
+export const DEBUG_DRAW_CLICK_KEY = 'click_when_drawing';
 const drawFloaty = {
 	// 悬浮实例
 	instacne: null,
+	// 绘制调试时是否允许真实点击（随设置项同步）
+	clickWhenDrawing: false,
 	thread: null,
 	toDraw: [],
 	option: {

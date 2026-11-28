@@ -1,14 +1,14 @@
 import { isRoot } from '@auto.pro/core';
 import Bezier from 'bezier-js';
-import drawFloaty, { clickWhenDrawing } from '@/system/drawFloaty';
+import drawFloaty from '@/system/drawFloaty';
 
 // @ts-expect-error d.ts文件问题
 export const myShell = isRoot ? new Shell(true) : undefined;
 
 // 是否跳过真实动作：调试绘制开着 + 开关为「只显示不点击」时跳过。
-// clickWhenDrawing 定义在 drawFloaty.ts 顶部，改那个值重新打包即可切换。
+// 开关值由设置项 click_when_drawing 同步到 drawFloaty.clickWhenDrawing。
 function shouldSkipAction(): boolean {
-	return !!drawFloaty.instacne && !clickWhenDrawing;
+	return !!drawFloaty.instacne && !drawFloaty.clickWhenDrawing;
 }
 
 export interface IMyAutomator {
