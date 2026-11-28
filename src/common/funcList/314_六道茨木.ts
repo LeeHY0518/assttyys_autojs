@@ -352,6 +352,20 @@ export class Func314 implements IFuncOrigin {
 		oper: [
 			[center, 1280, 720, 939, 148, 1179, 281, 1000],  // 复用椒图op26
 		]
+	}, { // 22 继续（用户手取点；点击框沿用椒图op32）
+		desc: [1280, 720,
+			[
+				[right, 1200, 600, 0x373325],
+				[right, 1161, 648, 0x686148],
+				[right, 1136, 620, 0xf4f2ce],
+				[right, 1166, 609, 0xfff0b0],
+				[right, 1179, 651, 0xfefcc6],
+				[right, 1208, 639, 0xffe5a2],
+			]
+		],
+		oper: [
+			[center, 1280, 720, 1133, 601, 1207, 653, 1000],  // 复用椒图op32点击框
+		]
 	}];
 	// 主逻辑：识别到对应 operator 后执行点击/计数，返回 true 表示本次已处理
 	operatorFunc(thisScript: Script, thisOperator: IFuncOperator[]): boolean {
@@ -389,7 +403,8 @@ export class Func314 implements IFuncOrigin {
 				thisOperator[5], thisOperator[6], thisOperator[7], thisOperator[8],
 				thisOperator[9], thisOperator[10], thisOperator[11], thisOperator[12],
 				thisOperator[13], thisOperator[14], thisOperator[15], thisOperator[17],
-				thisOperator[19], thisOperator[20], thisOperator[21]
+				thisOperator[19], thisOperator[20], thisOperator[21],
+				thisOperator[22]
 			]
 		})) {
 			return true;
