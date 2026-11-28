@@ -1,21 +1,14 @@
 import { isRoot } from '@auto.pro/core';
 import Bezier from 'bezier-js';
-import drawFloaty from '@/system/drawFloaty';
+import drawFloaty, { clickWhenDrawing } from '@/system/drawFloaty';
 
 // @ts-expect-error d.ts文件问题
 export const myShell = isRoot ? new Shell(true) : undefined;
 
-// ==================== 【调试用·只显示不点击】开关 ====================
-// 当设置里打开「绘制调试」开关(屏幕上会画彩色框)时：
-//   true  = 只画框、找位置，【不真正点击/滑动】——你能慢慢看清，界面停住不动
-//   false = 原版行为：一边画框一边照常点击
-// 想恢复原版就把下面的 true 改成 false，然后重新打包。
-const NO_CLICK_WHEN_DRAWING = true;
-// ====================================================================
-
-// 每一类真实动作前都调用它：绘图调试开着 + 上面的开关为 true 时，跳过动作
+// 是否跳过真实动作：调试绘制开着 + 开关为「只显示不点击」时跳过。
+// clickWhenDrawing 定义在 drawFloaty.ts 顶部，改那个值重新打包即可切换。
 function shouldSkipAction(): boolean {
-	return NO_CLICK_WHEN_DRAWING && !!drawFloaty.instacne;
+	return !!drawFloaty.instacne && !clickWhenDrawing;
 }
 
 export interface IMyAutomator {
