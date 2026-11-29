@@ -4,7 +4,6 @@ runtime.loadDex('./assets/lib/scriptlib.dex');
 runtime.unloadDex('./assets/lib/nlp-hanzi-similar-1.3.0.dex');
 runtime.loadDex('./assets/lib/nlp-hanzi-similar-1.3.0.dex');
 
-import { isDebugPlayerRunning } from '@/common/toolAuto';
 import core, { closeForeground, setSystemUiVisibility } from '@auto.pro/core'
 import { run } from '@auto.pro/webview'
 
@@ -27,15 +26,14 @@ core({
 // console.log(files.cwd());
 console.log(`autojs version: ${app.autojs.versionCode}`);
 
-let url = 'https://assttyys.zzliux.cn/static/webview/'
-// 调试模式，可能存在有人用run.js运行脚本，这时就得用运行路径判断了
-// if (context.packageName.match(/^org.autojs.autojs(pro)?$/) && files.cwd().indexOf(context.getExternalFilesDir(null).getAbsolutePath()) === -1) {
-// 	url = 'file://' + files.path('dist/index.html');
-// }
-// aj彻底废了。。
-if (isDebugPlayerRunning()) {
-	url = 'file://' + files.path('dist/index.html');
-	// url = 'https://assttyys.zzliux.cn/new/'
+// 界面来源（按可靠性排序）：
+//  1) 本地 dist/index.html —— 从 github.io 下载整个项目后一定存在，自带我们新增的开关，且不依赖网络
+//  2) github.io 在线发布页 —— 本地文件缺失时兜底（同样带新开关，需网络）
+//  3) 作者原服务器 —— 这里作为注释保留：只有当上面两个都不可用时才会需要它
+let url = 'https://leehy0518.github.io/assttyys_autojs/master/dist/index.html'; // 在线兜底
+const localIndex = files.path('dist/index.html');
+if (files.exists(localIndex)) {
+	url = 'file://' + localIndex; // 本地优先：最稳、离线可用、带新开关
 }
 
 export const webview = run(url, {
