@@ -1387,6 +1387,18 @@ const multiFindColors: IMultiFindColorsOrigin = {
 	'庭院_探索灯笼': {
 		region: [center, 1280, 720, 0, 83, 1006, 284],
 		desc: [
+			[1280, 720, // 笔墨山河主题探索灯笼（用户手取点，置顶优先匹配）
+				[
+					[center, 438, 244, 0xffd484],
+					[center, 469, 243, 0xf6cc89],
+					[center, 438, 262, 0xfffab9],
+					[center, 470, 264, 0xfffabd],
+					[center, 441, 280, 0xfff4d1],
+					[center, 462, 281, 0xfff9d5],
+					[center, 454, 247, 0x976e3c],
+					[center, 449, 272, 0x916e3f],
+				]
+			],
 			[1280, 720,
 
 				[
