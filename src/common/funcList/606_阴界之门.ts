@@ -8,7 +8,7 @@ const right = 2;
 
 export class Func606 implements IFuncOrigin {
 	id = 606;
-	name = '阴门之门';
+	name = '阴界之门';
 	operator: IFuncOperatorOrigin[] = [{	// 0 检测_是否为首领退治集结页
 		desc:
 			[
