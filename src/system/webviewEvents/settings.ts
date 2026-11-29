@@ -80,12 +80,6 @@ export default function webviewSettigns() {
 		initStoreSettings.kill_related_app_mode = 'root';
 	}
 
-	// 绘制调试时是否允许点击：默认关闭（只显示框不点击），并同步到绘制模块
-	if (typeof initStoreSettings.click_when_drawing === 'undefined') {
-		initStoreSettings.click_when_drawing = false;
-	}
-	drawFloaty.clickWhenDrawing = !!initStoreSettings.click_when_drawing;
-
 	// if (isDebugPlayerRunning() && initStoreSettings.remote_log_url === 'undefined') {
 	// 	initStoreSettings.remote_log_url = '';
 	// }
@@ -435,9 +429,6 @@ export default function webviewSettigns() {
 				} else {
 					drawFloaty.destroy();
 				}
-			} else if (item.name === 'click_when_drawing') {
-				// 绘制调试时是否允许点击：实时同步到绘制/点击模块
-				drawFloaty.clickWhenDrawing = !!item.enabled;
 			}
 			if (item.name === 'remote_log_url') {
 				doInitHookConsoleLog(item.value);

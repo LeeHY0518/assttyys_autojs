@@ -18,8 +18,6 @@ effect$.subscribe(() => {
 	if (storeSettings?.floaty_debugger_draw) {
 		drawFloaty.init();
 	}
-	// 绘制调试时是否允许点击（与设置项 click_when_drawing 同步）
-	drawFloaty.clickWhenDrawing = !!storeSettings?.click_when_drawing;
 	if (storeSettings?.remote_log_url) {
 		doInitHookConsoleLog(storeSettings.remote_log_url);
 	}
