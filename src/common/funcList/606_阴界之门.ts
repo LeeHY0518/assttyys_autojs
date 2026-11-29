@@ -9,7 +9,7 @@ const right = 2;
 export class Func606 implements IFuncOrigin {
 	id = 606;
 	name = '阴界之门';
-	operator: IFuncOperatorOrigin[] = [{	// 0 检测_是否为首领退治集结页
+	operator: IFuncOperatorOrigin[] = [{ // 0 检测_是否为阴界之门地图页面
 		desc:
 			[
 				1280, 720,
@@ -103,11 +103,28 @@ export class Func606 implements IFuncOrigin {
 		oper: [
 			[center, 1280, 720, 187, 244, 330, 358, 1000],
 		]
+	}, { // 6 协战队伍准备页（用户手取点）
+		desc: [1280, 720,
+			[
+				[left, 44, 38, 0xf5e4a5],
+				[left, 102, 40, 0xf8f3e0],
+				[left, 160, 45, 0xefe9d7],
+				[right, 1164, 46, 0xcfa679],
+				[right, 1233, 29, 0xd4ae84],
+				[right, 1184, 611, 0xf2e198],
+				[right, 1220, 639, 0xecd27e],
+				[right, 1236, 666, 0xe7c765],
+				[right, 1251, 669, 0xe6c565],
+			]
+		],
+		oper: [
+			[center, 1280, 720, 1177, 609, 1257, 682, 1000],
+		]
 	}];
 	operatorFunc(thisScript: Script, thisOperator: IFuncOperator[]): boolean {
 		if (thisScript.oper({
 			name: '检测_阴门挑战弹窗界面',
-			operator: [thisOperator[0], thisOperator[1], thisOperator[4], thisOperator[5]]
+			operator: [thisOperator[0], thisOperator[1], thisOperator[4], thisOperator[5], thisOperator[6]]
 		})) {
 			return true;
 		}
