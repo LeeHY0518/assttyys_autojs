@@ -1338,6 +1338,17 @@ const multiFindColors: IMultiFindColorsOrigin = {
 
 		desc: [
 
+			[1280, 720, // 笔墨山河主题町中竖牌（用户手取点，置顶优先匹配）
+				[
+					[right, 829, 266, 0x9b9584],
+					[right, 825, 283, 0xa09f8e],
+					[right, 804, 257, 0x9c8763],
+					[right, 804, 269, 0xa28768],
+					[right, 866, 242, 0x606656],
+					[right, 872, 257, 0x776853],
+				]
+			],
+
 			[1280, 720,
 
 				[
