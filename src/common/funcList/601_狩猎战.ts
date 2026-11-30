@@ -39,8 +39,27 @@ export class Func601 implements IFuncOrigin {
 		oper: [
 			[center, 1280, 720, 18, 19, 64, 56, 1000],
 		]
+	}, { // 2 进入_狩猎战（入口下沉，从600 op3迁入）
+		desc: [1280, 720,
+			[
+				[left, 242, 487, 0xf99184],
+				[left, 262, 487, 0xf9ad9b],
+				[left, 287, 486, 0xfcfaf7],
+				[left, 288, 510, 0xbe6c77],
+				[left, 237, 515, 0xcf838e],
+			]
+		],
+		oper: [
+			[center, 1280, 720, 203, 449, 343, 554, 1000],
+		]
 	}];
 	operatorFunc(thisScript: Script, thisOperator: IFuncOperator[]): boolean {
+		if (thisScript.oper({
+			name: '进入_狩猎战',
+			operator: [thisOperator[2]]
+		})) {
+			return true;
+		}
 		if (thisScript.oper({
 			name: '麒麟界面_未挑战',
 			operator: [thisOperator[0]]

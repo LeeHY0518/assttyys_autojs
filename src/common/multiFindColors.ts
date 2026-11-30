@@ -3178,38 +3178,6 @@ const multiFindColors: IMultiFindColorsOrigin = {
 
 	},
 
-	'狩猎_酒瓶': {
-
-		region: [right, 1280, 720, 525, 334, 798, 515],
-
-		desc: [
-
-			[
-
-				1280, 720,
-
-				[
-
-					[center, 641, 455, 0x10100c],
-
-					[center, 641, 436, 0x654028],
-
-					[center, 645, 409, 0x10100c],
-
-					[center, 672, 417, 0x16160e],
-
-					[center, 673, 447, 0x613d27],
-
-					[center, 656, 425, 0xeeeae6],
-
-				]
-
-			]
-
-		]
-
-	},
-
 	'逢魔_捡垃圾': {
 
 		region: [left, 1280, 720, 159, 207, 1267, 584],

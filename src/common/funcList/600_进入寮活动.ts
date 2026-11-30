@@ -146,7 +146,7 @@ export class Func600 implements IFuncOrigin {
 					[left, 45, 35, 0xf7e9aa],
 				]
 			]
-		}, { // 3 进入_狩猎战
+		}, { // 3 进入_狩猎战（弃用：入口已下沉到601，保留占位避免索引错位）
 			desc: [1280, 720,
 				[
 					[left, 242, 487, 0xf99184],
@@ -159,7 +159,7 @@ export class Func600 implements IFuncOrigin {
 			oper: [
 				[center, 1280, 720, 203, 449, 343, 554, 1000],
 			]
-		}, { // 4 检测_狩猎战内
+		}, { // 4 检测_狩猎战内（弃用：改由601自进入，保留占位避免索引错位）
 			desc: [1280, 720,
 				[
 					[left, 112, 594, 0x664b30],
@@ -562,15 +562,11 @@ export class Func600 implements IFuncOrigin {
 				if (Object.entries(thisScript.superGlobal.liao_activity_Switch).every(
 					([key, value]) => ['a_ctivity_gateOfHades', 'a_ctivity_hunt'].includes(key) || value === false
 				)) { // 其他开关为关时
+					// 入口点击已下沉到601,600只判断在寮神社界面就切方案(与阴门一致)
 					if (thisScript.oper({
-						name: '检测_狩猎战',
-						operator: [thisOperator[3]],
-					})) {
-						return true;
-					}
-					if (thisScript.oper({
-						name: '检测_是否在狩猎战界面',
-						operator: [thisOperator[4]],
+						id: 600,
+						name: '寮神社界面',
+						operator: [{ desc: thisOperator[11].desc }]
 					})) {
 						const next_scheme = thisconf.a_ctivity_hunt_select;
 						// 关闭开关 传参 切换到狩猎战
