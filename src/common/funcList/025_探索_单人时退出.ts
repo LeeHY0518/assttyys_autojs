@@ -13,12 +13,12 @@ export class Func025 implements IFuncOrigin {
 	operator: IFuncOperatorOrigin[] = [{
 		desc: [1280, 720, // 0 组队匹配上了的话就不做任何操作
 			[
-				[left, 46, 36, 0xf7e3a5],
-				[left, 29, 672, 0x615a77],
-				[right, 1227, 30, 0xd3af84],
-				[right, 1174, 33, 0xd7b287],
-				[left, 64, 456, 0xf6f6e9],
-				[left, 72, 444, 0x483726]
+				[left, 45, 37, 0xf5e5a5],
+				[left, 30, 671, 0x635c78],
+				[right, 1227, 32, 0xcca274],
+				[right, 1165, 38, 0xca9d70],
+				[left, 77, 451, 0x493624],
+				[left, 68, 457, 0xf6f7ea]
 			]
 		],
 		oper: [
