@@ -1332,6 +1332,27 @@ const multiFindColors: IMultiFindColorsOrigin = {
 
 	},
 
+	'庭院_一键代办': {
+		// 一键代办入口：跨主题区域找色，命中点为第一个取点，动态计算点击框
+		region: [center, 1280, 720, 700, 340, 1100, 520],
+		desc: [
+			[1280, 720, // 新庭院主题（用户手取点，锚点1012,387）
+				[
+					[right, 1012, 387, 0x795843],
+					[right, 1001, 377, 0xfff2af],
+					[right, 1016, 377, 0xf5e5ae],
+					[right, 1000, 397, 0xfaedac],
+					[right, 1017, 397, 0xfae9b7],
+					[right, 1012, 378, 0xf0e1aa],
+					[right, 1012, 397, 0xffe9b2],
+					[right, 1002, 383, 0xa9926e],
+					[right, 1002, 388, 0x7f7f62],
+					[right, 1002, 393, 0x7e6449],
+				]
+			],
+		]
+	},
+
 	'庭院_町中竖牌': {
 
 		region: [center, 1280, 720, 0, 83, 1279, 412],

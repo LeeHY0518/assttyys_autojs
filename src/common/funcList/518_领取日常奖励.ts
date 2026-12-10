@@ -714,6 +714,14 @@ export class Func518 implements IFuncOrigin {
 				}
 				sleep(1000);
 			}
+			// 跨主题：区域找色命中入口图标后，以命中点为锚点动态点击25x25框
+			const agencyPoint = thisScript.findMultiColor('庭院_一键代办');
+			if (agencyPoint) {
+				thisScript.regionClick([
+					[agencyPoint.x - 12, agencyPoint.y - 12, agencyPoint.x + 13, agencyPoint.y + 13, 1000]
+				]);
+				return true;
+			}
 			if (thisScript.oper({
 				id: 518,
 				name: '一键代办',
