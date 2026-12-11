@@ -366,9 +366,35 @@ export class Func314 implements IFuncOrigin {
 		oper: [
 			[center, 1280, 720, 1133, 601, 1207, 653, 1000],  // 复用椒图op32点击框
 		]
+	}, { // 23 Boss挑战失败_继续挑战（用户手取点；点击左侧"重新挑战"）
+		desc: [1280, 720,
+			[
+				[center, 455, 220, 0x402f25],
+				[right, 828, 219, 0x402f25],
+				[center, 430, 499, 0x403227],
+				[right, 836, 500, 0x3d2f25],
+				[center, 454, 438, 0xb14435],
+				[center, 597, 438, 0xb44537],
+				[right, 681, 438, 0x9e6930],
+				[right, 825, 438, 0x9e6a31],
+				[center, 468, 318, 0x2c2824],
+				[right, 779, 325, 0x282521],
+			]
+		],
+		oper: [
+			[center, 1280, 720, 437, 408, 614, 470, 1000],
+		]
 	}];
 	// 主逻辑：识别到对应 operator 后执行点击/计数，返回 true 表示本次已处理
 	operatorFunc(thisScript: Script, thisOperator: IFuncOperator[]): boolean {
+		// Boss挑战失败_继续挑战：失败弹窗出现时优先处理，点左侧"重新挑战"
+		if (thisScript.oper({
+			id: 314,
+			name: '六道茨木_Boss挑战失败_继续挑战',
+			operator: [thisOperator[23]]
+		})) {
+			return true;
+		}
 		if (thisScript.oper({
 			id: 314,
 			name: '六道茨木_探索地图进入六道之门',
