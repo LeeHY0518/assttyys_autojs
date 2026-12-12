@@ -529,6 +529,18 @@ const SchemeList: IScheme[] = [
 		groupNames: ['罕见活动'],
 		list: [0, 1, 2, 3, 24, 317],
 	},
+	{
+		id: 322,
+		schemeName: '困兽弈局',
+		groupNames: ['罕见活动'],
+		list: [0, 3, 322],
+		config: {
+			'322': {
+				overTimes: '0',
+				next_scheme: '返回庭院',
+			},
+		},
+	},
 	// ========== 循环任务 ==========
 	{
 		id: 111,

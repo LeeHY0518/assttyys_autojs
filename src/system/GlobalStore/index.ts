@@ -281,6 +281,8 @@ export type globalRootType = {
 
 	email_yuHun: number, // 邮箱御魂已满计数
 
+	kunjueRound: number, // 困兽弈局完成轮数
+
 	runTime_2: number, // 留存2退出结算次数
 
 	fight_Switch: Record<string, boolean | number>, // 战斗内操作记录
@@ -593,6 +595,8 @@ export const globalRoot: globalRootType = {
 	liao_cheak: -1,
 
 	email_yuHun: 0,
+
+	kunjueRound: 0,
 
 	runTime_2: null,
 
