@@ -96,11 +96,10 @@ export class Func315 implements IFuncOrigin {
 				thisOperator[2].oper[0][3] + (thisOperator[2].oper[0][4] * (thisScript.global.preset_once_team_groupNum - 1)),
 				500
 			]];
-			const extraDelay = 500;  // 新增：在原有500基础上再加500 → 目标1秒
-			thisScript.regionClick(oper, 500 + extraDelay + +thisScript.scheme.commonConfig.afterClickDelayRandom);
+			thisScript.regionClick(oper);
 			const opertwo = thisOperator[3].oper[(thisScript.global.preset_once_team_defaultNum - 1)];
-			thisScript.regionClick([opertwo], 500 + extraDelay + +thisScript.scheme.commonConfig.afterClickDelayRandom);
-			thisScript.regionClick(thisOperator[4].oper, 500 + extraDelay + +thisScript.scheme.commonConfig.afterClickDelayRandom);
+			thisScript.regionClick([opertwo]);
+			thisScript.regionClick(thisOperator[4].oper);
 			thisScript.global.shangyushe = false;
 			thisScript.global.preset_once_team_groupNum = null;
 			thisScript.global.preset_once_team_defaultNum = null;
