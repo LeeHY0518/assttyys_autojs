@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-17T03:02:55.611Z",
-  "running": false,
+  "updatedAt": "2026-12-17T03:05:59.466Z",
+  "running": true,
   "paused": false,
   "currentScheme": "寄养",
   "schemes": [
@@ -476,6 +476,6 @@
       "starred": false
     }
   ],
-  "lastProcessedCommandId": "mxqz4ltz-0u5m457k",
+  "lastProcessedCommandId": "mxqz8t2b-wyemwckm",
   "lastError": ""
 }
