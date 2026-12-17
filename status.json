@@ -1,10 +1,10 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-17T02:58:47.974Z",
-  "running": false,
+  "updatedAt": "2026-12-17T02:59:17.810Z",
+  "running": true,
   "paused": false,
-  "currentScheme": "每日签到与收取邮件",
+  "currentScheme": "寄养",
   "schemes": [
     {
       "name": "小功能合集",
@@ -476,6 +476,6 @@
       "starred": false
     }
   ],
-  "lastProcessedCommandId": "mxqyzql9-6eq7tlcx",
+  "lastProcessedCommandId": "mxqz0a5b-029lkf2s",
   "lastError": ""
 }
