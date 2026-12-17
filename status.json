@@ -1,11 +1,481 @@
 {
   "version": 1,
-  "initialized": false,
-  "updatedAt": null,
+  "initialized": true,
+  "updatedAt": "2026-12-17T02:58:32.274Z",
   "running": false,
   "paused": false,
-  "currentScheme": "",
-  "schemes": [],
+  "currentScheme": "每日签到与收取邮件",
+  "schemes": [
+    {
+      "name": "小功能合集",
+      "groups": [
+        "未分组"
+      ],
+      "starred": true
+    },
+    {
+      "name": "关闭BUFF",
+      "groups": [
+        "未分组"
+      ],
+      "starred": false
+    },
+    {
+      "name": "返回庭院",
+      "groups": [
+        "未分组"
+      ],
+      "starred": false
+    },
+    {
+      "name": "通用准备退出",
+      "groups": [
+        "未分组"
+      ],
+      "starred": true
+    },
+    {
+      "name": "通用活动",
+      "groups": [
+        "战斗"
+      ],
+      "starred": true
+    },
+    {
+      "name": "组队司机",
+      "groups": [
+        "战斗"
+      ],
+      "starred": true
+    },
+    {
+      "name": "组队乘客",
+      "groups": [
+        "战斗"
+      ],
+      "starred": true
+    },
+    {
+      "name": "个人突破_打9退4",
+      "groups": [
+        "战斗"
+      ],
+      "starred": true
+    },
+    {
+      "name": "个人突破_降级",
+      "groups": [
+        "战斗"
+      ],
+      "starred": false
+    },
+    {
+      "name": "寮突破",
+      "groups": [
+        "战斗"
+      ],
+      "starred": true
+    },
+    {
+      "name": "个人御魂",
+      "groups": [
+        "战斗"
+      ],
+      "starred": false
+    },
+    {
+      "name": "个人探索",
+      "groups": [
+        "战斗"
+      ],
+      "starred": true
+    },
+    {
+      "name": "妖气封印",
+      "groups": [
+        "战斗"
+      ],
+      "starred": false
+    },
+    {
+      "name": "寄养",
+      "groups": [
+        "日常"
+      ],
+      "starred": true
+    },
+    {
+      "name": "结界卡",
+      "groups": [
+        "日常"
+      ],
+      "starred": true
+    },
+    {
+      "name": "悬赏",
+      "groups": [
+        "日常"
+      ],
+      "starred": true
+    },
+    {
+      "name": "地鬼日常",
+      "groups": [
+        "日常"
+      ],
+      "starred": true
+    },
+    {
+      "name": "逢魔日常",
+      "groups": [
+        "日常"
+      ],
+      "starred": true
+    },
+    {
+      "name": "每日签到与收取邮件",
+      "groups": [
+        "日常"
+      ],
+      "starred": true
+    },
+    {
+      "name": "喂猫喂狗",
+      "groups": [
+        "日常"
+      ],
+      "starred": false
+    },
+    {
+      "name": "经验妖怪",
+      "groups": [
+        "日常"
+      ],
+      "starred": false
+    },
+    {
+      "name": "金币妖怪",
+      "groups": [
+        "日常"
+      ],
+      "starred": false
+    },
+    {
+      "name": "寮活动启动器",
+      "groups": [
+        "寮活动"
+      ],
+      "starred": false
+    },
+    {
+      "name": "狩猎战",
+      "groups": [
+        "寮活动"
+      ],
+      "starred": false
+    },
+    {
+      "name": "道馆",
+      "groups": [
+        "寮活动"
+      ],
+      "starred": true
+    },
+    {
+      "name": "狭间暗域",
+      "groups": [
+        "寮活动"
+      ],
+      "starred": false
+    },
+    {
+      "name": "宴会",
+      "groups": [
+        "寮活动"
+      ],
+      "starred": true
+    },
+    {
+      "name": "首领退治",
+      "groups": [
+        "寮活动"
+      ],
+      "starred": false
+    },
+    {
+      "name": "阴门挑战",
+      "groups": [
+        "寮活动"
+      ],
+      "starred": false
+    },
+    {
+      "name": "僵尸寮自动攻打道馆",
+      "groups": [
+        "寮活动"
+      ],
+      "starred": false
+    },
+    {
+      "name": "斗技",
+      "groups": [
+        "每周活动"
+      ],
+      "starred": false
+    },
+    {
+      "name": "秘闻前五层",
+      "groups": [
+        "每周活动"
+      ],
+      "starred": true
+    },
+    {
+      "name": "秘闻后五层",
+      "groups": [
+        "每周活动"
+      ],
+      "starred": true
+    },
+    {
+      "name": "六道椒图",
+      "groups": [
+        "每周活动"
+      ],
+      "starred": true
+    },
+    {
+      "name": "六道茨木",
+      "groups": [
+        "每周活动"
+      ],
+      "starred": true
+    },
+    {
+      "name": "每周真蛇_队长",
+      "groups": [
+        "每周活动"
+      ],
+      "starred": false
+    },
+    {
+      "name": "每周真蛇_队员",
+      "groups": [
+        "每周活动"
+      ],
+      "starred": false
+    },
+    {
+      "name": "契灵_单人",
+      "groups": [
+        "每周活动"
+      ],
+      "starred": true
+    },
+    {
+      "name": "契灵_队长",
+      "groups": [
+        "每周活动"
+      ],
+      "starred": false
+    },
+    {
+      "name": "契灵_队员",
+      "groups": [
+        "每周活动"
+      ],
+      "starred": false
+    },
+    {
+      "name": "周三神秘商人",
+      "groups": [
+        "每周活动"
+      ],
+      "starred": false
+    },
+    {
+      "name": "百鬼棋局",
+      "groups": [
+        "每周活动"
+      ],
+      "starred": false
+    },
+    {
+      "name": "每周资源领取",
+      "groups": [
+        "每周活动"
+      ],
+      "starred": false
+    },
+    {
+      "name": "魂海_队员",
+      "groups": [
+        "每周活动"
+      ],
+      "starred": true
+    },
+    {
+      "name": "魂海_队长",
+      "groups": [
+        "每周活动"
+      ],
+      "starred": false
+    },
+    {
+      "name": "绘卷进度_检测并提醒",
+      "groups": [
+        "罕见活动"
+      ],
+      "starred": true
+    },
+    {
+      "name": "夜行荒河",
+      "groups": [
+        "罕见活动"
+      ],
+      "starred": false
+    },
+    {
+      "name": "伊吹之擂",
+      "groups": [
+        "罕见活动"
+      ],
+      "starred": false
+    },
+    {
+      "name": "对弈竞猜",
+      "groups": [
+        "罕见活动"
+      ],
+      "starred": false
+    },
+    {
+      "name": "清自己1-4星鬼王",
+      "groups": [
+        "罕见活动"
+      ],
+      "starred": false
+    },
+    {
+      "name": "循环_魂十队长",
+      "groups": [
+        "循环任务"
+      ],
+      "starred": true
+    },
+    {
+      "name": "循环_御魂队员",
+      "groups": [
+        "循环任务"
+      ],
+      "starred": true
+    },
+    {
+      "name": "循环_探索队长",
+      "groups": [
+        "循环任务"
+      ],
+      "starred": true
+    },
+    {
+      "name": "循环_探索队员",
+      "groups": [
+        "循环任务"
+      ],
+      "starred": true
+    },
+    {
+      "name": "循环_探索单人",
+      "groups": [
+        "循环任务"
+      ],
+      "starred": true
+    },
+    {
+      "name": "突破打9退4",
+      "groups": [
+        "循环任务"
+      ],
+      "starred": true
+    },
+    {
+      "name": "僵尸寮日常任务",
+      "groups": [
+        "小号部分"
+      ],
+      "starred": true
+    },
+    {
+      "name": "协战十五",
+      "groups": [
+        "小号部分"
+      ],
+      "starred": false
+    },
+    {
+      "name": "师徒_师傅战斗",
+      "groups": [
+        "师徒部分"
+      ],
+      "starred": false
+    },
+    {
+      "name": "师徒_徒弟登录",
+      "groups": [
+        "师徒部分"
+      ],
+      "starred": false
+    },
+    {
+      "name": "师徒_徒弟升级",
+      "groups": [
+        "师徒部分"
+      ],
+      "starred": false
+    },
+    {
+      "name": "师徒_徒弟领体力",
+      "groups": [
+        "师徒部分"
+      ],
+      "starred": false
+    },
+    {
+      "name": "师徒_徒弟金币",
+      "groups": [
+        "师徒部分"
+      ],
+      "starred": false
+    },
+    {
+      "name": "师徒_徒弟经验",
+      "groups": [
+        "师徒部分"
+      ],
+      "starred": false
+    },
+    {
+      "name": "师徒_徒弟石距",
+      "groups": [
+        "师徒部分"
+      ],
+      "starred": false
+    },
+    {
+      "name": "师徒_徒弟协战",
+      "groups": [
+        "师徒部分"
+      ],
+      "starred": false
+    },
+    {
+      "name": "师徒_徒弟守护",
+      "groups": [
+        "师徒部分"
+      ],
+      "starred": false
+    }
+  ],
   "lastProcessedCommandId": "",
   "lastError": ""
 }
