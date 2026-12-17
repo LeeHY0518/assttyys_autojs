@@ -554,6 +554,148 @@ export default function webviewSettigns() {
 		done();
 	});
 
+	// ========== 重置前备份/恢复 ==========
+	const BACKUP_DIR = '/sdcard/assttyys/backup';
+
+	// 获取可备份的数据概览：普通方案列表 + 定时任务配置名列表
+	webview.on('getBackupData').subscribe(([_param, done]) => {
+		try {
+			const schemeList = store.get('schemeList', []) || [];
+			const configs = store.get('scheduleConfigs') || {};
+			const scheduleConfigNames = Object.keys(configs);
+			const scheduleList = store.get('scheduleList') || [];
+			if (scheduleConfigNames.length === 0 && scheduleList.length) {
+				scheduleConfigNames.push('默认配置');
+			}
+			done({
+				schemes: schemeList.map((s: any) => ({
+					schemeName: s.schemeName,
+					groupNames: s.groupNames || []
+				})),
+				scheduleConfigNames,
+			});
+		} catch (e) {
+			console.error(e);
+			done({ schemes: [], scheduleConfigNames: [] });
+		}
+	});
+
+	// 保存备份文件：按勾选的方案名与定时任务配置名写出 json
+	webview.on('saveBackup').subscribe(([params, done]) => {
+		try {
+			const schemeNames = params.schemeNames || [];
+			const scheduleConfigNames = params.scheduleConfigNames || [];
+			const schemeList = store.get('schemeList', []) || [];
+			const savedSchemes = schemeList.filter((s: any) => schemeNames.indexOf(s.schemeName) !== -1);
+
+			const configs = store.get('scheduleConfigs') || {};
+			const savedConfigs: any = {};
+			scheduleConfigNames.forEach((name: string) => {
+				if (configs[name]) {
+					savedConfigs[name] = configs[name];
+				}
+			});
+			// 兼容：当前配置尚未写入 scheduleConfigs 时，用 scheduleList 兜底
+			const scheduleList = store.get('scheduleList') || [];
+			const currentScheduleConfigName = store.get('currentScheduleConfigName', '默认配置');
+			if (scheduleConfigNames.indexOf(currentScheduleConfigName) !== -1
+				&& !savedConfigs[currentScheduleConfigName] && scheduleList.length) {
+				savedConfigs[currentScheduleConfigName] = scheduleList;
+			}
+
+			const backup = {
+				version: 1,
+				time: new Date().toLocaleString(),
+				schemeList: savedSchemes,
+				scheduleConfigs: savedConfigs,
+				currentScheduleConfigName,
+			};
+			files.ensureDir(BACKUP_DIR);
+			const fileName = `backup_${new Date().getTime()}.json`;
+			const filePath = `${BACKUP_DIR}/${fileName}`;
+			files.write(filePath, JSON.stringify(backup));
+			console.log('备份已保存:', filePath);
+			done({ error: 0, fileName, filePath });
+		} catch (e) {
+			console.error(e);
+			done({ error: 1, message: String(e) });
+		}
+	});
+
+	// 列出本地备份文件
+	webview.on('getBackupList').subscribe(([_param, done]) => {
+		try {
+			files.ensureDir(BACKUP_DIR);
+			const names = files.listDir(BACKUP_DIR).filter((f: string) => /^backup_.*\.json$/.test(f));
+			const ret = names.map((f: string) => {
+				let time = '';
+				const m = f.match(/^backup_(\d+)\.json$/);
+				if (m) {
+					time = new Date(parseInt(m[1], 10)).toLocaleString();
+				}
+				return { fileName: f, time };
+			});
+			ret.sort((a: any, b: any) => b.fileName.localeCompare(a.fileName));
+			done(ret);
+		} catch (e) {
+			console.error(e);
+			done([]);
+		}
+	});
+
+	// 从备份文件恢复：方案同名覆盖、新名追加；定时任务配置同名覆盖、新名追加
+	webview.on('restoreBackup').subscribe(([fileName, done]) => {
+		try {
+			const filePath = `${BACKUP_DIR}/${fileName}`;
+			if (!files.exists(filePath)) {
+				done({ error: 1, message: '备份文件不存在' });
+				return;
+			}
+			const backup = JSON.parse(files.read(filePath));
+
+			const schemeList = store.get('schemeList', []) || [];
+			(backup.schemeList || []).forEach((rs: any) => {
+				const idx = schemeList.findIndex((s: any) => s.schemeName === rs.schemeName);
+				if (idx !== -1) {
+					schemeList[idx] = rs;
+				} else {
+					schemeList.push(rs);
+				}
+			});
+			store.put('schemeList', schemeList);
+
+			const configs = store.get('scheduleConfigs') || {};
+			Object.keys(backup.scheduleConfigs || {}).forEach((name: string) => {
+				const jobs = backup.scheduleConfigs[name];
+				jobs.forEach((job: any) => {
+					['lastRunTime', 'nextDate', 'lastStopTime'].forEach((k: string) => {
+						if (job[k]) {
+							try {
+								job[k] = new Date(job[k]);
+							} catch (e) {
+								job[k] = null;
+							}
+						}
+					});
+				});
+				configs[name] = jobs;
+			});
+			store.put('scheduleConfigs', configs);
+
+			const curName = backup.currentScheduleConfigName;
+			if (curName && configs[curName]) {
+				store.put('currentScheduleConfigName', curName);
+				store.put('scheduleList', configs[curName]);
+			}
+
+			console.log('备份已恢复:', filePath);
+			done({ error: 0, message: 'success' });
+		} catch (e) {
+			console.error(e);
+			done({ error: 1, message: String(e) });
+		}
+	});
+
 	// 获取所有应用列表
 	webview.on('getToSetDefaultLaunchAppList').subscribe(([_param, done]) => {
 		const storeSettings = storeCommon.get('settings', {});

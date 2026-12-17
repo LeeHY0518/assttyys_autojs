@@ -124,12 +124,23 @@
             重置方案及功能
           </div>
         </div>
+        <div class="item" @click="openRestore">
+          <div class="item-title">
+            从本地备份恢复方案
+          </div>
+        </div>
       </van-cell-group>
     </div>
     <app-list-dialog
       v-model:show="setDefaultLaunchAppDialogShown"
       v-model:appList="toSetDefaultLaunchAppList"
     ></app-list-dialog>
+    <backup-dialog
+      v-model:show="backupDialogShown"
+      :mode="backupDialogMode"
+      @backupDone="onBackupDone"
+      @restored="onRestored"
+    ></backup-dialog>
     <van-popup v-model:show="popupListShown" position="bottom">
       <van-picker
         show-toolbar
@@ -145,6 +156,7 @@
 import { ref } from 'vue';
 import { showConfirmDialog } from 'vant';
 import appListDialog from '../components/AppListRefDialog.vue';
+import backupDialog from '../components/BackupDialog.vue';
 
 const props = defineProps({
   statusBarHeight: Number,
@@ -160,6 +172,8 @@ const popupCurItem = ref(null);
 const popupListShown = ref(false);
 const popupListData = ref([]);
 const popupListValue = ref('');
+const backupDialogShown = ref(false);
+const backupDialogMode = ref('backup');
 
 (async function (){
   let rsettings = (await AutoWeb.autoPromise('getSettings'));
@@ -179,7 +193,7 @@ async function toggleSwitchEvent(e, item) {
 function startActivityForLog() {
   AutoWeb.autoPromise('startActivityForLog');
 }
-function resetScheme() {
+function doClearStorage() {
   showConfirmDialog({
     title: '提示',
     message: '是否完全清空方案及相关配置？',
@@ -191,6 +205,42 @@ function resetScheme() {
     // on cancel
     // or on error
   });
+}
+
+function resetScheme() {
+  showConfirmDialog({
+    title: '重置前备份',
+    message: '重置会清空所有方案与定时任务。是否先将方案保存至本地？',
+    confirmButtonText: '保存备份',
+    cancelButtonText: '不保存',
+  }).then(() => {
+    backupDialogMode.value = 'backup';
+    backupDialogShown.value = true;
+  }).catch(() => {
+    // 不保存，直接走原来的清空确认
+    doClearStorage();
+  });
+}
+
+async function onBackupDone() {
+  // 备份完成后，再确认是否继续全局重置
+  showConfirmDialog({
+    title: '备份完成',
+    message: '备份已保存至本地，是否继续全局重置（清空方案及定时任务）？',
+  }).then(() => {
+    doClearStorage();
+  }).catch(async () => {
+    await AutoWeb.autoPromise('toast', '已取消重置，备份文件已保留');
+  });
+}
+
+function openRestore() {
+  backupDialogMode.value = 'restore';
+  backupDialogShown.value = true;
+}
+
+function onRestored() {
+  // 恢复完成，提示重启（组件内已 toast，这里留作后续扩展）
 }
 async function setDefaultLaunchApp() {
   if (setDefaultLaunchAppLoading.value) return;
