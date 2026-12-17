@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-17T03:05:59.466Z",
-  "running": true,
+  "updatedAt": "2026-12-17T03:06:37.100Z",
+  "running": false,
   "paused": false,
   "currentScheme": "寄养",
   "schemes": [
