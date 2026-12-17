@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-17T02:58:32.274Z",
+  "updatedAt": "2026-12-17T02:58:47.974Z",
   "running": false,
   "paused": false,
   "currentScheme": "每日签到与收取邮件",
@@ -476,6 +476,6 @@
       "starred": false
     }
   ],
-  "lastProcessedCommandId": "",
+  "lastProcessedCommandId": "mxqyzql9-6eq7tlcx",
   "lastError": ""
 }
