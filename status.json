@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-17T03:06:37.100Z",
+  "updatedAt": "2026-12-17T03:07:11.676Z",
   "running": false,
   "paused": false,
   "currentScheme": "寄养",
@@ -476,6 +476,6 @@
       "starred": false
     }
   ],
-  "lastProcessedCommandId": "mxqz8t2b-wyemwckm",
+  "lastProcessedCommandId": "mxqzaix2-yxuudabp",
   "lastError": ""
 }
