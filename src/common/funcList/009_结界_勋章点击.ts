@@ -116,6 +116,10 @@ export class Func009 implements IFuncOrigin {
 			const multiColorKey = [];
 			for (const item of priority) {
 				multiColorKey.push(`结界_${item}勋章`);
+				// 带标签卡片优先用原有取点，未命中时再试带标签的取点
+				if (item === '5') {
+					multiColorKey.push('结界_5勋章_标签');
+				}
 			}
 			for (const key of multiColorKey) {
 				const point = thisScript.findMultiColor(key);

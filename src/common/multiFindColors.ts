@@ -150,6 +150,47 @@ const multiFindColors: IMultiFindColorsOrigin = {
 
 				[
 
+					[center, 914, 431, 0xdacdbd],
+
+					[center, 842, 447, 0x613f21],
+
+					[center, 842, 468, 0x613f21],
+
+					[center, 1120, 426, 0xd8caba],
+
+					[center, 925, 486, 0xa64e42],
+
+					[center, 965, 486, 0xa64e42],
+
+					[center, 1005, 486, 0xa64e42],
+
+					[center, 1045, 486, 0xa64e42],
+
+					[center, 1085, 486, 0xa64e42],
+
+					[center, 911, 519, 0xc65644],
+
+					[center, 911, 537, 0x83756f]
+
+				]
+
+			]
+
+		]
+
+	},
+
+	// 带标签（萌新/品衣雅士）卡片的 5 勋章取点：勋章行下移 6px，供 009 在「结界_5勋章」之后兜底识别
+	'结界_5勋章_标签': {
+
+		region: [center, 1280, 720, 124, 125, 1152, 545],
+
+		desc: [
+
+			[1280, 720,
+
+				[
+
 					[center, 914, 429, 0xdacdbd],
 
 					[center, 842, 447, 0x613f21],
