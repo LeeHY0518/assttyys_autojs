@@ -261,6 +261,47 @@ const multiFindColors: IMultiFindColorsOrigin = {
 
 	},
 
+	// 带标签（萌新/品衣雅士）卡片的 4 勋章取点：勋章行下移 6px，供 009 在「结界_4勋章」之后兜底识别
+	'结界_4勋章_标签': {
+
+		region: [center, 1280, 720, 124, 125, 1152, 545],
+
+		desc: [
+
+			[1280, 720,
+
+				[
+
+					[center, 914, 429, 0xdacdbd],
+
+					[center, 842, 447, 0x613f21],
+
+					[center, 842, 468, 0x613f21],
+
+					[center, 1120, 426, 0xd8caba],
+
+					[center, 925, 492, 0xa64e42],
+
+					[center, 965, 492, 0xa64e42],
+
+					[center, 1005, 492, 0xa64e42],
+
+					[center, 1045, 492, 0xa64e42],
+
+					[center, 1085, 492, 0xae9b8b],
+
+					[center, 911, 525, 0xc65644],
+
+					[center, 911, 537, 0x83756f]
+
+				]
+
+			]
+
+		]
+
+	},
+
 	'结界_3勋章': {
 
 		region: [center, 1280, 720, 124, 125, 1152, 545],
@@ -290,6 +331,47 @@ const multiFindColors: IMultiFindColorsOrigin = {
 					[center, 1085, 486, 0xae9b8b],
 
 					[center, 911, 519, 0xc65644],
+
+					[center, 911, 537, 0x83756f]
+
+				]
+
+			]
+
+		]
+
+	},
+
+	// 带标签（萌新/品衣雅士）卡片的 3 勋章取点：勋章行下移 6px，供 009 在「结界_3勋章」之后兜底识别
+	'结界_3勋章_标签': {
+
+		region: [center, 1280, 720, 124, 125, 1152, 545],
+
+		desc: [
+
+			[1280, 720,
+
+				[
+
+					[center, 914, 429, 0xdacdbd],
+
+					[center, 842, 447, 0x613f21],
+
+					[center, 842, 468, 0x613f21],
+
+					[center, 1120, 426, 0xd8caba],
+
+					[center, 925, 492, 0xa64e42],
+
+					[center, 965, 492, 0xa64e42],
+
+					[center, 1005, 492, 0xa64e42],
+
+					[center, 1045, 492, 0xae9b8b],
+
+					[center, 1085, 492, 0xae9b8b],
+
+					[center, 911, 525, 0xc65644],
 
 					[center, 911, 537, 0x83756f]
 
@@ -341,6 +423,47 @@ const multiFindColors: IMultiFindColorsOrigin = {
 
 	},
 
+	// 带标签（萌新/品衣雅士）卡片的 2 勋章取点：勋章行下移 6px，供 009 在「结界_2勋章」之后兜底识别
+	'结界_2勋章_标签': {
+
+		region: [center, 1280, 720, 124, 125, 1152, 545],
+
+		desc: [
+
+			[1280, 720,
+
+				[
+
+					[center, 914, 429, 0xdacdbd],
+
+					[center, 842, 447, 0x613f21],
+
+					[center, 842, 468, 0x613f21],
+
+					[center, 1120, 426, 0xd8caba],
+
+					[center, 925, 492, 0xa64e42],
+
+					[center, 965, 492, 0xa64e42],
+
+					[center, 1005, 492, 0xae9b8b],
+
+					[center, 1045, 492, 0xae9b8b],
+
+					[center, 1085, 492, 0xae9b8b],
+
+					[center, 911, 525, 0xc65644],
+
+					[center, 911, 537, 0x83756f]
+
+				]
+
+			]
+
+		]
+
+	},
+
 	'结界_1勋章': {
 
 		region: [center, 1280, 720, 124, 125, 1152, 545],
@@ -381,6 +504,47 @@ const multiFindColors: IMultiFindColorsOrigin = {
 
 	},
 
+	// 带标签（萌新/品衣雅士）卡片的 1 勋章取点：勋章行下移 6px，供 009 在「结界_1勋章」之后兜底识别
+	'结界_1勋章_标签': {
+
+		region: [center, 1280, 720, 124, 125, 1152, 545],
+
+		desc: [
+
+			[1280, 720,
+
+				[
+
+					[center, 914, 429, 0xdacdbd],
+
+					[center, 842, 447, 0x613f21],
+
+					[center, 842, 468, 0x613f21],
+
+					[center, 1120, 426, 0xd8caba],
+
+					[center, 925, 492, 0xa64e42],
+
+					[center, 965, 492, 0xae9b8b],
+
+					[center, 1005, 492, 0xae9b8b],
+
+					[center, 1045, 492, 0xae9b8b],
+
+					[center, 1085, 492, 0xae9b8b],
+
+					[center, 911, 525, 0xc65644],
+
+					[center, 911, 537, 0x83756f]
+
+				]
+
+			]
+
+		]
+
+	},
+
 	'结界_0勋章': {
 
 		region: [center, 1280, 720, 124, 125, 1152, 545],
@@ -408,6 +572,45 @@ const multiFindColors: IMultiFindColorsOrigin = {
 					[center, 1045, 486, 0xae9b8b],
 
 					[center, 1085, 486, 0xae9b8b],
+
+					[center, 911, 537, 0x83756f]
+
+				]
+
+			]
+
+		]
+
+	},
+
+	// 带标签（萌新/品衣雅士）卡片的 0 勋章取点：勋章行下移 6px，供 009 在「结界_0勋章」之后兜底识别
+	'结界_0勋章_标签': {
+
+		region: [center, 1280, 720, 124, 125, 1152, 545],
+
+		desc: [
+
+			[1280, 720,
+
+				[
+
+					[center, 914, 429, 0xdacdbd],
+
+					[center, 842, 447, 0x613f21],
+
+					[center, 842, 468, 0x613f21],
+
+					[center, 1120, 426, 0xd8caba],
+
+					[center, 925, 492, 0xae9b8b],
+
+					[center, 965, 492, 0xae9b8b],
+
+					[center, 1005, 492, 0xae9b8b],
+
+					[center, 1045, 492, 0xae9b8b],
+
+					[center, 1085, 492, 0xae9b8b],
 
 					[center, 911, 537, 0x83756f]
 

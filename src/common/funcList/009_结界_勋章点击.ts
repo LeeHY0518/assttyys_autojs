@@ -117,8 +117,8 @@ export class Func009 implements IFuncOrigin {
 			for (const item of priority) {
 				multiColorKey.push(`结界_${item}勋章`);
 				// 带标签卡片优先用原有取点，未命中时再试带标签的取点
-				if (item === '5') {
-					multiColorKey.push('结界_5勋章_标签');
+				if (['0', '1', '2', '3', '4', '5'].includes(item)) {
+					multiColorKey.push(`结界_${item}勋章_标签`);
 				}
 			}
 			for (const key of multiColorKey) {
