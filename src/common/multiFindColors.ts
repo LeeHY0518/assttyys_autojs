@@ -150,7 +150,7 @@ const multiFindColors: IMultiFindColorsOrigin = {
 
 				[
 
-					[center, 914, 431, 0xdacdbd],
+					[center, 914, 429, 0xdacdbd],
 
 					[center, 842, 447, 0x613f21],
 
@@ -158,17 +158,17 @@ const multiFindColors: IMultiFindColorsOrigin = {
 
 					[center, 1120, 426, 0xd8caba],
 
-					[center, 925, 486, 0xa64e42],
+					[center, 925, 492, 0xa64e42],
 
-					[center, 965, 486, 0xa64e42],
+					[center, 965, 492, 0xa64e42],
 
-					[center, 1005, 486, 0xa64e42],
+					[center, 1005, 492, 0xa64e42],
 
-					[center, 1045, 486, 0xa64e42],
+					[center, 1045, 492, 0xa64e42],
 
-					[center, 1085, 486, 0xa64e42],
+					[center, 1085, 492, 0xa64e42],
 
-					[center, 911, 519, 0xc65644],
+					[center, 911, 525, 0xc65644],
 
 					[center, 911, 537, 0x83756f]
 
