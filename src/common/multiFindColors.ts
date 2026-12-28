@@ -6869,25 +6869,21 @@ const multiFindColors: IMultiFindColorsOrigin = {
 
 			[
 
-				[left, 35, 31, 0x38332b],
+				[left, 39, 31, 0x3f392f],
 
-				[left, 37, 50, 0x3e382f],
+				[left, 36, 50, 0x3e392f],
 
-				[left, 104, 33, 0x403a30],
+				[left, 103, 33, 0x403a30],
 
-				[left, 127, 34, 0x403a30],
+				[left, 128, 33, 0x3f3b30],
 
-				[left, 274, 122, 0xbaaf9a],
+				[right, 767, 224, 0x121211],
 
-				[left, 274, 251, 0xc29e78],
+				[right, 1141, 91, 0x252a1e],
 
-				[left, 270, 258, 0xcdaf8b],
+				[right, 1256, 36, 0x1c2017],
 
-				[left, 279, 257, 0xcdb08e],
-
-				[right, 1089, 33, 0x23281d],
-
-				[right, 1252, 111, 0x14170e],
+				[left, 283, 115, 0xafa794],
 
 			]
 
