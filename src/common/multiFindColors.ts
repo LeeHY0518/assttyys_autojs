@@ -10,6 +10,9 @@ const center = 1;
 
 const right = 2;
 
+// 主线剧情：剧情界面公共扫描区域（问号、跳过、挑战按钮等共用）
+const mainStoryRegion: [number, number, number, number, number, number, number] = [center, 1280, 720, 0, 131, 1279, 616];
+
 // const top = 3;
 
 // const middle = 4;
@@ -6672,10 +6675,10 @@ const multiFindColors: IMultiFindColorsOrigin = {
 
 	},
 
-	// 主线剧情：剧情界面中的问号按钮，需在区域内动态找色
+	// 主线剧情：剧情界面中的问号按钮，使用公共扫描区域动态找色
 	'主线剧情_问号': {
 
-		region: [center, 1280, 720, 0, 81, 1279, 688],
+		region: mainStoryRegion,
 
 		desc: [[
 
@@ -6690,6 +6693,39 @@ const multiFindColors: IMultiFindColorsOrigin = {
 				[left, 234, 427, 0xe4d2d1],
 
 				[left, 240, 418, 0xdfd0cf],
+
+			]
+
+		]]
+
+	},
+
+	// 主线剧情：点击问号后出现对话，识别到「跳过」按钮直接点击，使用公共扫描区域动态找色
+	'主线剧情_跳过': {
+
+		region: mainStoryRegion,
+
+		desc: [[
+
+			1280, 720,
+
+			[
+
+				[right, 849, 565, 0xe3d7c2],
+
+				[right, 853, 568, 0xe8dcc7],
+
+				[right, 848, 578, 0xe0d4bf],
+
+				[right, 861, 576, 0xe3d7c3],
+
+				[right, 875, 570, 0xe9ddc9],
+
+				[right, 875, 577, 0xdcd0bc],
+
+				[right, 886, 567, 0xeadeca],
+
+				[right, 888, 580, 0xf4e8d3],
 
 			]
 
