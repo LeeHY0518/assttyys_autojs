@@ -6774,6 +6774,37 @@ const multiFindColors: IMultiFindColorsOrigin = {
 
 		]]
 
+	},
+
+	// 主线剧情：弹幕发送页面，识别到后点击右上角给定区域
+	'主线剧情_弹幕': {
+
+		region: [center, 1280, 720, 0, 0, 1280, 720],
+
+		desc: [[
+
+			1280, 720,
+
+			[
+
+				[left, 81, 38, 0x190d0c],
+
+				[center, 525, 23, 0x523b37],
+
+				[right, 753, 20, 0x503734],
+
+				[left, 70, 688, 0x000000],
+
+				[right, 880, 681, 0xe3dcd4],
+
+				[right, 980, 684, 0xe9b05e],
+
+				[right, 1050, 683, 0xe9b05e],
+
+			]
+
+		]]
+
 	}
 
 	// '': {

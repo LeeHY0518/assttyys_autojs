@@ -41,6 +41,11 @@ export class Func696 implements IFuncOrigin {
 				name: '挑战按钮',
 				click: (point) => [point.x - 25, point.y - 10, point.x + 45, point.y + 75, 1000],
 			},
+			{
+				key: '主线剧情_弹幕',
+				name: '弹幕发送页面',
+				click: () => [1183, 36, 1242, 78, 1000],
+			},
 			// TODO 后续取点补充后加在这里
 		];
 		for (const rule of rules) {
