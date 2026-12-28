@@ -19,30 +19,33 @@ export class Func696 implements IFuncOrigin {
 		// 2 剧情结束/结算界面
 	];
 	operatorFunc(thisScript: Script, _thisOperator: IFuncOperator[]): boolean {
-		// 1. 庭院寻找主线剧情入口：式神头上的三点，位置随式神不同，区域内动态找色
-		let point = thisScript.findMultiColor('主线剧情_三点');
-		if (point) {
-			thisScript.regionClick([[point.x, point.y, point.x + 3, point.y + 3, 1000]]);
-			console.log(`主线剧情: 找到入口三点，坐标(${point.x}, ${point.y})`);
-			return true;
+		// 各识别项相互独立、无先后顺序：识别到哪个就点哪个
+		const rules: { key: string; name: string; click: (point: { x: number; y: number }) => number[] }[] = [
+			{
+				key: '主线剧情_三点',
+				name: '入口三点',
+				click: (point) => [point.x, point.y, point.x + 3, point.y + 3, 1000],
+			},
+			{
+				key: '主线剧情_跳过',
+				name: '跳过按钮',
+				click: (point) => [point.x, point.y, point.x + 45, point.y + 22, 1000],
+			},
+			{
+				key: '主线剧情_问号',
+				name: '问号',
+				click: (point) => [point.x, point.y, point.x + 3, point.y + 3, 1000],
+			},
+			// TODO 后续挑战按钮等取点补充后加在这里
+		];
+		for (const rule of rules) {
+			const point = thisScript.findMultiColor(rule.key);
+			if (point) {
+				thisScript.regionClick([rule.click(point)]);
+				console.log(`主线剧情: 找到${rule.name}，坐标(${point.x}, ${point.y})`);
+				return true;
+			}
 		}
-		// 2. 对话中识别到「跳过」按钮，直接点击跳过（优先于问号，避免对话中重复点问号）
-		point = thisScript.findMultiColor('主线剧情_跳过');
-		if (point) {
-			thisScript.regionClick([[point.x, point.y, point.x + 45, point.y + 22, 1000]]);
-			console.log(`主线剧情: 找到跳过按钮，坐标(${point.x}, ${point.y})`);
-			return true;
-		}
-		// 3. 主线剧情界面：动态寻找问号按钮并点击
-		point = thisScript.findMultiColor('主线剧情_问号');
-		if (point) {
-			thisScript.regionClick([[point.x, point.y, point.x + 3, point.y + 3, 1000]]);
-			console.log(`主线剧情: 找到问号，坐标(${point.x}, ${point.y})`);
-			return true;
-		}
-		// TODO 后续步骤：
-		// 4. 挑战按钮（取色待补充，使用公共扫描区域动态识别）
-		// 5. 遇到战斗/剧情结束时的处理
 		return false;
 	}
 }
