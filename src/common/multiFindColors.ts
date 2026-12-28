@@ -6926,6 +6926,37 @@ const multiFindColors: IMultiFindColorsOrigin = {
 
 		]]
 
+	},
+
+	// 主线剧情：大眼睛按钮，动态找色
+	'主线剧情_大眼睛': {
+
+		region: [center, 1280, 720, 0, 0, 1280, 720],
+
+		desc: [[
+
+			1280, 720,
+
+			[
+
+				[right, 641, 186, 0xfbfbfb],
+
+				[right, 641, 120, 0xf2d745],
+
+				[center, 578, 180, 0xe8ca1b],
+
+				[right, 641, 242, 0xe6c701],
+
+				[right, 701, 179, 0xe9cb19],
+
+				[right, 645, 164, 0xf4f4f5],
+
+				[center, 637, 207, 0xf2f4f7],
+
+			]
+
+		]]
+
 	}
 
 	// '': {

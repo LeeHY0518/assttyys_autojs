@@ -61,6 +61,11 @@ export class Func696 implements IFuncOrigin {
 				name: '跳过弹窗',
 				click: () => [683, 439, 876, 484, 1000],
 			},
+			{
+				key: '主线剧情_大眼睛',
+				name: '大眼睛',
+				click: (point) => [point.x - 30, point.y - 30, point.x + 30, point.y + 30, 1000],
+			},
 			// TODO 后续取点补充后加在这里
 		];
 		for (const rule of rules) {
