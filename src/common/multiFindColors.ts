@@ -6670,6 +6670,31 @@ const multiFindColors: IMultiFindColorsOrigin = {
 
 		]]
 
+	},
+
+	// 主线剧情：剧情界面中的问号按钮，需在区域内动态找色
+	'主线剧情_问号': {
+
+		region: [center, 1280, 720, 0, 81, 1279, 688],
+
+		desc: [[
+
+			1280, 720,
+
+			[
+
+				[left, 228, 419, 0xe0cfcc],
+
+				[left, 238, 414, 0xdbcecd],
+
+				[left, 234, 427, 0xe4d2d1],
+
+				[left, 240, 418, 0xdfd0cf],
+
+			]
+
+		]]
+
 	}
 
 	// '': {
