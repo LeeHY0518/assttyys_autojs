@@ -6737,6 +6737,43 @@ const multiFindColors: IMultiFindColorsOrigin = {
 
 		]]
 
+	},
+
+	// 主线剧情：挑战按钮，使用公共扫描区域动态找色
+	'主线剧情_挑战': {
+
+		region: mainStoryRegion,
+
+		desc: [[
+
+			1280, 720,
+
+			[
+
+				[right, 867, 297, 0x442618],
+
+				[right, 867, 364, 0x2a160b],
+
+				[right, 835, 335, 0x2d180b],
+
+				[right, 902, 332, 0x371e10],
+
+				[right, 838, 308, 0xd19d43],
+
+				[right, 855, 330, 0x3a4375],
+
+				[right, 865, 338, 0x8d8db9],
+
+				[right, 878, 347, 0x2e3362],
+
+				[right, 882, 313, 0xe5c65f],
+
+				[right, 848, 346, 0xd2cbf2],
+
+			]
+
+		]]
+
 	}
 
 	// '': {

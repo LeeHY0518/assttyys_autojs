@@ -36,7 +36,12 @@ export class Func696 implements IFuncOrigin {
 				name: '问号',
 				click: (point) => [point.x, point.y, point.x + 3, point.y + 3, 1000],
 			},
-			// TODO 后续挑战按钮等取点补充后加在这里
+			{
+				key: '主线剧情_挑战',
+				name: '挑战按钮',
+				click: (point) => [point.x - 25, point.y - 10, point.x + 45, point.y + 75, 1000],
+			},
+			// TODO 后续取点补充后加在这里
 		];
 		for (const rule of rules) {
 			const point = thisScript.findMultiColor(rule.key);
