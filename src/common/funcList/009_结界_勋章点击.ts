@@ -113,16 +113,13 @@ export class Func009 implements IFuncOrigin {
 		}, 0)) {
 			const thisconf = thisScript.scheme.config['9']; // 获取配置
 			const priority = String(thisconf.priority).split('->');
-			const multiColorKey = [];
 			for (const item of priority) {
-				multiColorKey.push(`结界_${item}勋章`);
-				// 带标签卡片优先用原有取点，未命中时再试带标签的取点
-				if (['0', '1', '2', '3', '4', '5'].includes(item)) {
-					multiColorKey.push(`结界_${item}勋章_标签`);
-				}
-			}
-			for (const key of multiColorKey) {
-				const point = thisScript.findMultiColor(key);
+				// OR 判断：原有取点 || 带标签取点，任一命中即按当前优先级点击
+				const origKey = `结界_${item}勋章`;
+				const labelKey = `结界_${item}勋章_标签`;
+				const hasLabel = ['0', '1', '2', '3', '4', '5'].includes(item);
+				const point = thisScript.findMultiColor(origKey)
+					|| (hasLabel ? thisScript.findMultiColor(labelKey) : null);
 				const add = thisOperator[0].oper[3];
 				if (point) {
 					const oper = [[
@@ -153,7 +150,7 @@ export class Func009 implements IFuncOrigin {
 						};
 						thisScript.runTimes['2'] = 0; // 重置挑战次数
 					}
-					console.log(key);
+					console.log(`结界勋章命中，优先级: ${item}`);
 					return true;
 				}
 			}
