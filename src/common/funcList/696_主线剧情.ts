@@ -27,6 +27,11 @@ export class Func696 implements IFuncOrigin {
 				click: (point) => [point.x, point.y, point.x + 3, point.y + 3, 1000],
 			},
 			{
+				key: '主线剧情_剧情内三点',
+				name: '剧情内三点',
+				click: (point) => [point.x, point.y, point.x + 3, point.y + 3, 1000],
+			},
+			{
 				key: '主线剧情_跳过',
 				name: '跳过按钮',
 				click: (point) => [point.x, point.y, point.x + 45, point.y + 22, 1000],

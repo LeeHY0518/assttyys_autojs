@@ -6653,28 +6653,34 @@ const multiFindColors: IMultiFindColorsOrigin = {
 	},
 
 	// 主线剧情：庭院中主线剧情入口（式神头上的三点），位置随式神不同，需在区域内动态找色
-	// desc 多组之间为 OR 关系（findMultiColor 依次尝试，任一组命中即返回）
 	'主线剧情_三点': {
 
 		region: [center, 1280, 720, 795, 110, 946, 377],
 
-		desc: [
+		desc: [[
+
+			1280, 720,
 
 			[
 
-				1280, 720,
+				[right, 862, 221, 0xd9cbcf],
 
-				[
+				[right, 875, 221, 0xdacfd1],
 
-					[right, 862, 221, 0xd9cbcf],
+				[right, 889, 221, 0xdbcdd4],
 
-					[right, 875, 221, 0xdacfd1],
+			]
 
-					[right, 889, 221, 0xdbcdd4],
+		]]
 
-				]
+	},
 
-			],
+	// 主线剧情：进入主线后的三点按钮，desc 多组之间为 OR 关系（findMultiColor 依次尝试，任一组命中即返回）
+	'主线剧情_剧情内三点': {
+
+		region: mainStoryRegion,
+
+		desc: [
 
 			[
 
