@@ -6842,6 +6842,39 @@ const multiFindColors: IMultiFindColorsOrigin = {
 
 		]]
 
+	},
+
+	// 主线剧情：点击右上角跳过出现的弹窗，识别到后点击给定区域
+	'主线剧情_跳过弹窗': {
+
+		region: [center, 1280, 720, 0, 0, 1280, 720],
+
+		desc: [[
+
+			1280, 720,
+
+			[
+
+				[center, 365, 191, 0x915429],
+
+				[right, 917, 191, 0x8b4d24],
+
+				[center, 353, 522, 0x8b4d24],
+
+				[right, 917, 524, 0x8b4d24],
+
+				[center, 459, 457, 0xefd3ab],
+
+				[center, 554, 459, 0xefd4ab],
+
+				[right, 715, 460, 0xedd1ab],
+
+				[right, 838, 462, 0xefd4ac],
+
+			]
+
+		]]
+
 	}
 
 	// '': {

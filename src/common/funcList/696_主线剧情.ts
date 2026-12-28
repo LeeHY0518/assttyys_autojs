@@ -51,6 +51,11 @@ export class Func696 implements IFuncOrigin {
 				name: '式神介绍页面',
 				click: () => [545, 230, 1000, 500, 1000],
 			},
+			{
+				key: '主线剧情_跳过弹窗',
+				name: '跳过弹窗',
+				click: () => [683, 439, 876, 484, 1000],
+			},
 			// TODO 后续取点补充后加在这里
 		];
 		for (const rule of rules) {
