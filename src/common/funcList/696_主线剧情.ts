@@ -46,6 +46,11 @@ export class Func696 implements IFuncOrigin {
 				name: '弹幕发送页面',
 				click: () => [1183, 36, 1242, 78, 1000],
 			},
+			{
+				key: '主线剧情_式神介绍',
+				name: '式神介绍页面',
+				click: () => [545, 230, 1000, 500, 1000],
+			},
 			// TODO 后续取点补充后加在这里
 		];
 		for (const rule of rules) {
