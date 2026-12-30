@@ -73,7 +73,7 @@ export default function webviewFuncList() {
 		const defaultLaunchAppList = storeSettings.defaultLaunchAppList || [];
 		if (defaultLaunchAppList.length == 0) {
 			done(null);
-			script.stop();
+			script.stopSync();
 			sleep(200);
 			script.run();
 			context.startActivity(app.intent({
@@ -83,7 +83,7 @@ export default function webviewFuncList() {
 			}));
 		} else if (defaultLaunchAppList.length === 1) {
 			done(null);
-			script.stop();
+			script.stopSync();
 			script.run();
 			launchPackage(defaultLaunchAppList[0]);
 		} else {

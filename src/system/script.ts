@@ -693,6 +693,20 @@ export class Script {
 	}
 
 	/**
+	 * 同步停止脚本（不经过广播）。
+	 * 用于「停止后立即启动」的场景（如点击启动按钮）：广播是异步投递的，
+	 * 若先 stop() 再 run()，延迟到达的 SCRIPT_STOP 会中断刚创建的新 runThread，
+	 * 导致脚本刚启动就静默结束（闪退）。
+	 */
+	stopSync() {
+		sharedData.runTime = this.superGlobal.runTime;
+		if (!this.isPause) {
+			this.superGlobal = merge({}, superGlobalRoot);
+		}
+		this._stop();
+	}
+
+	/**
 	 * 停止脚本，内部接口
 	 */
 	_stop(flag?: boolean) {
