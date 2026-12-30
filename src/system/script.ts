@@ -353,9 +353,18 @@ export class Script {
 				thisMultiFindColor[key].desc.push(this.helperBridge.helper.GetFindColorArray(desc[0], desc[1], desc[2]));
 			}
 			if (multiFindColors[key].region) {
-				const sr = this.helperBridge.getHelper(multiFindColors[key].region[1], multiFindColors[key].region[2]).GetPoint(multiFindColors[key].region[3], multiFindColors[key].region[4], multiFindColors[key].region[0]);
-				const er = this.helperBridge.getHelper(multiFindColors[key].region[1], multiFindColors[key].region[2]).GetPoint(multiFindColors[key].region[5], multiFindColors[key].region[6], multiFindColors[key].region[0]);
-				thisMultiFindColor[key].region = [sr.x, sr.y, er.x, er.y];
+				const region = multiFindColors[key].region;
+				if (!region || region.length < 7 || region.slice(0, 7).some(v => typeof v !== 'number' || isNaN(v))) {
+					console.error(`multiFindColors 区域异常，已忽略: ${key}, region=${JSON.stringify(region)}`);
+				} else {
+					const sr = this.helperBridge.getHelper(region[1], region[2]).GetPoint(region[3], region[4], region[0]);
+					const er = this.helperBridge.getHelper(region[1], region[2]).GetPoint(region[5], region[6], region[0]);
+					if (sr && er) {
+						thisMultiFindColor[key].region = [sr.x, sr.y, er.x, er.y];
+					} else {
+						console.error(`multiFindColors 区域转换失败，已忽略: ${key}, region=${JSON.stringify(region)}`);
+					}
+				}
 			}
 			if (multiFindColors[key].similar) {
 				thisMultiFindColor[key].similar = multiFindColors[key].similar;

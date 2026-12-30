@@ -42,7 +42,6 @@ export class helperBridge implements IhelperBridge {
 	getHelper(dw: number, dh: number) {
 		if (typeof dw !== 'number' || typeof dh !== 'number' || isNaN(dw) || isNaN(dh)) {
 			console.error(`helperBridge.getHelper 参数异常: dw=${dw}, dh=${dh}，回退到${devWidth}x${devHeight}`);
-			console.error($debug.getStackTrace(new Error('getHelper 参数异常')));
 			dw = devWidth;
 			dh = devHeight;
 		}
@@ -92,12 +91,25 @@ export class helperBridge implements IhelperBridge {
 			//     regionY + regionHeight,
 			//     oper[i][5]
 			// ];
-			if (oper[i][3] === -1) {
-				oper[i] = [-1, -1, -1, -1, ...oper[i].slice(7)]
+			// 防御：oper 元素必须包含完整的 [anchor, dw, dh, x1, y1, x2, y2, ...]，
+			// 否则 GetPoint/Create 会收到 undefined 并直接打断脚本线程
+			const item = oper[i];
+			if (!Array.isArray(item) || item.length < 7 || item.slice(0, 7).some(v => typeof v !== 'number' || isNaN(v))) {
+				console.error(`helperBridge.regionClickTrans 坐标异常，已跳过该项: ${JSON.stringify(item)}`);
+				oper[i] = [-1, -1, -1, -1, ...(Array.isArray(item) ? item.slice(7) : [])];
+				continue;
+			}
+			if (item[3] === -1) {
+				oper[i] = [-1, -1, -1, -1, ...item.slice(7)]
 			} else {
-				const sr = this.getHelper(oper[i][1], oper[i][2]).GetPoint(oper[i][3], oper[i][4], oper[i][0]);
-				const er = this.getHelper(oper[i][1], oper[i][2]).GetPoint(oper[i][5], oper[i][6], oper[i][0]);
-				oper[i] = [sr.x, sr.y, er.x, er.y, ...oper[i].slice(7)]
+				const sr = this.getHelper(item[1], item[2]).GetPoint(item[3], item[4], item[0]);
+				const er = this.getHelper(item[1], item[2]).GetPoint(item[5], item[6], item[0]);
+				if (!sr || !er) {
+					console.error(`helperBridge.regionClickTrans GetPoint 返回异常，已跳过该项: ${JSON.stringify(item)}`);
+					oper[i] = [-1, -1, -1, -1, ...item.slice(7)];
+					continue;
+				}
+				oper[i] = [sr.x, sr.y, er.x, er.y, ...item.slice(7)]
 			}
 		}
 		return oper;

@@ -191,8 +191,17 @@ const initMainStoryColors = (thisScript: Script) => {
 		for (const desc of cfg.desc) {
 			result[key].desc.push(thisScript.helperBridge.helper.GetFindColorArray(desc[0], desc[1], desc[2]));
 		}
-		const sr = thisScript.helperBridge.getHelper(cfg.region[1], cfg.region[2]).GetPoint(cfg.region[3], cfg.region[4], cfg.region[0]);
-		const er = thisScript.helperBridge.getHelper(cfg.region[1], cfg.region[2]).GetPoint(cfg.region[5], cfg.region[6], cfg.region[0]);
+		const region = cfg.region;
+		if (!region || region.length < 7 || region.slice(0, 7).some(v => typeof v !== 'number' || isNaN(v))) {
+			console.error(`主线剧情取点区域异常，已回退全屏: ${key}, region=${JSON.stringify(region)}`);
+			continue;
+		}
+		const sr = thisScript.helperBridge.getHelper(region[1], region[2]).GetPoint(region[3], region[4], region[0]);
+		const er = thisScript.helperBridge.getHelper(region[1], region[2]).GetPoint(region[5], region[6], region[0]);
+		if (!sr || !er) {
+			console.error(`主线剧情取点区域转换失败，已回退全屏: ${key}, region=${JSON.stringify(region)}`);
+			continue;
+		}
 		result[key].region = [sr.x, sr.y, er.x, er.y];
 		if (cfg.similar) {
 			result[key].similar = cfg.similar;
