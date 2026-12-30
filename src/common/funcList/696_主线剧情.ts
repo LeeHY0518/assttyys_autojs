@@ -147,6 +147,24 @@ const mainStoryColors: IMultiFindColorsOrigin = {
 		]]
 	},
 
+	// 主线剧情：庭院里面的跳过按钮，识别到后点击给定区域（不在主线场景内，需放在场景门控之前）
+	'主线剧情_庭院跳过': {
+		region: [center, 1280, 720, 0, 0, 1280, 720],
+		desc: [[
+			1280, 720,
+			[
+				[right, 840, 575, 0x34384d],
+				[right, 901, 572, 0x262a3e],
+				[right, 869, 560, 0x23242b],
+				[right, 876, 585, 0x232d53],
+				[right, 854, 565, 0xe8dcc8],
+				[right, 861, 575, 0xe1d5c0],
+				[right, 875, 570, 0xe9ddc9],
+				[right, 885, 576, 0xf1e5d0],
+			]
+		]]
+	},
+
 	// 主线剧情：弹幕发送页面，识别到后点击右上角给定区域
 	'主线剧情_弹幕': {
 		region: [center, 1280, 720, 0, 0, 1280, 720],
@@ -303,6 +321,14 @@ export class Func696 implements IFuncOrigin {
 			resetMainStoryIdle();
 			thisScript.regionClick([[1147, 73, 1197, 117, 1000]]);
 			console.log(`主线剧情: 找到阴阳师获取页面，坐标(${point.x}, ${point.y})`);
+			return true;
+		}
+		// 10 庭院跳过按钮
+		point = thisScript.findMultiColor('主线剧情_庭院跳过');
+		if (point) {
+			resetMainStoryIdle();
+			thisScript.regionClick([[831, 558, 910, 587, 1000]]);
+			console.log(`主线剧情: 找到庭院跳过按钮，坐标(${point.x}, ${point.y})`);
 			return true;
 		}
 		// 5 弹幕发送页面
