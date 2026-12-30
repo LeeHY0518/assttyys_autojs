@@ -40,6 +40,19 @@ export class Func697 implements IFuncOrigin {
 		oper: [
 			[center, 1280, 720, 713, 209, 1086, 485, 1000],
 		]
+	}, { // 2 战斗后对话：战斗完后出现，识别到后每隔1秒随机点击给定区域
+		desc: [1280, 720,
+			[
+				[right, 683, 538, 0x241f20],
+				[center, 561, 568, 0x1c1a19],
+				[center, 623, 558, 0x161515],
+				[center, 492, 700, 0x010101],
+				[right, 739, 702, 0x000000],
+			]
+		],
+		oper: [
+			[center, 1280, 720, 744, 212, 1186, 549, 1000],
+		]
 	},];
 	operatorFunc(thisScript: Script, thisOperator: IFuncOperator[]): boolean {
 		// 秘闻对话：部分秘闻点击挑战后出现，识别到后每隔1秒随机点击给定区域
@@ -47,6 +60,14 @@ export class Func697 implements IFuncOrigin {
 			id: 697,
 			name: '新号秘闻_对话',
 			operator: [thisOperator[1]],
+		})) {
+			return true;
+		}
+		// 战斗后对话：战斗完后出现，识别到后每隔1秒随机点击给定区域
+		if (thisScript.oper({
+			id: 697,
+			name: '新号秘闻_战斗后对话',
+			operator: [thisOperator[2]],
 		})) {
 			return true;
 		}
