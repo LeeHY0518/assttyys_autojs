@@ -277,6 +277,31 @@ export class Func696 implements IFuncOrigin {
 			Object.assign(thisScript.multiFindColors, initMainStoryColors(thisScript));
 			initMainStoryOpers(thisScript);
 		}
+		// 全屏页面判定放在场景门控之前：这些页面左上角可能不显示主线场景 UI
+		// 5 弹幕发送页面
+		let point = thisScript.findMultiColor('主线剧情_弹幕');
+		if (point) {
+			resetMainStoryIdle();
+			thisScript.regionClick([[1183, 36, 1242, 78, 1000]]);
+			console.log(`主线剧情: 找到弹幕发送页面，坐标(${point.x}, ${point.y})`);
+			return true;
+		}
+		// 6 式神介绍页面
+		point = thisScript.findMultiColor('主线剧情_式神介绍');
+		if (point) {
+			resetMainStoryIdle();
+			thisScript.regionClick([[545, 230, 1000, 500, 1000]]);
+			console.log(`主线剧情: 找到式神介绍页面，坐标(${point.x}, ${point.y})`);
+			return true;
+		}
+		// 7 跳过弹窗
+		point = thisScript.findMultiColor('主线剧情_跳过弹窗');
+		if (point) {
+			resetMainStoryIdle();
+			thisScript.regionClick([[683, 439, 876, 484, 1000]]);
+			console.log(`主线剧情: 找到跳过弹窗，坐标(${point.x}, ${point.y})`);
+			return true;
+		}
 		// 场景门控：仅识别到主线场景时才进行后续取点与左右移动/退出，战斗页等其它场景不触发
 		if (!thisScript.findMultiColor('主线剧情_场景')) {
 			resetMainStoryIdle();
@@ -284,7 +309,7 @@ export class Func696 implements IFuncOrigin {
 		}
 		// 以下各取点相互独立、无先后顺序，识别到哪个就点哪个
 		// 0 庭院入口三点
-		let point = thisScript.findMultiColor('主线剧情_三点');
+		point = thisScript.findMultiColor('主线剧情_三点');
 		if (point) {
 			resetMainStoryIdle();
 			thisScript.regionClick([[point.x, point.y, point.x + 3, point.y + 3, 1000]]);
@@ -321,30 +346,6 @@ export class Func696 implements IFuncOrigin {
 			resetMainStoryIdle();
 			thisScript.regionClick([[point.x - 25, point.y - 10, point.x + 45, point.y + 75, 1000]]);
 			console.log(`主线剧情: 找到挑战按钮，坐标(${point.x}, ${point.y})`);
-			return true;
-		}
-		// 5 弹幕发送页面
-		point = thisScript.findMultiColor('主线剧情_弹幕');
-		if (point) {
-			resetMainStoryIdle();
-			thisScript.regionClick([[1183, 36, 1242, 78, 1000]]);
-			console.log(`主线剧情: 找到弹幕发送页面，坐标(${point.x}, ${point.y})`);
-			return true;
-		}
-		// 6 式神介绍页面
-		point = thisScript.findMultiColor('主线剧情_式神介绍');
-		if (point) {
-			resetMainStoryIdle();
-			thisScript.regionClick([[545, 230, 1000, 500, 1000]]);
-			console.log(`主线剧情: 找到式神介绍页面，坐标(${point.x}, ${point.y})`);
-			return true;
-		}
-		// 7 跳过弹窗
-		point = thisScript.findMultiColor('主线剧情_跳过弹窗');
-		if (point) {
-			resetMainStoryIdle();
-			thisScript.regionClick([[683, 439, 876, 484, 1000]]);
-			console.log(`主线剧情: 找到跳过弹窗，坐标(${point.x}, ${point.y})`);
 			return true;
 		}
 		// 8 大眼睛
