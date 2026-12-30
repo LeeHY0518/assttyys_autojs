@@ -202,21 +202,28 @@ const initMainStoryColors = (thisScript: Script) => {
 };
 
 // 入口门控状态：仅识别到庭院入口并点击进入后才触发其余剧情内取点
-const mainStoryIdleThreshold = 10;
+const mainStoryIdleThreshold = 5;
+const mainStoryMoveInterval = 3000;
+const mainStoryMoveLeftTimes = 2;
+const mainStoryMoveRightTimes = 4;
 let mainStoryEntered = false;
 let mainStoryIdleCount = 0;
-let mainStoryMoved = false;
+let mainStoryMoveStage = 0; // 0 未开始移动, 1 左移, 2 右移
+let mainStoryMoveStep = 0;
+let mainStoryNextActionTime = 0;
 
-// 主线剧情：连续未识别时左右点击屏幕让角色移动，把屏幕外/被遮挡的目标显示出来（点击框待提供后校准）
-const mainStoryMoveLeft = [left, 1280, 720, -1, -1, -1, -1, 1000]; // TODO 左移点击框
-const mainStoryMoveRight = [right, 1280, 720, -1, -1, -1, -1, 1000]; // TODO 右移点击框
-// 主线剧情：移动后仍未识别时点击左上角退出，回到庭院重新进入主线（点击框待提供后校准）
-const mainStoryExit = [left, 1280, 720, -1, -1, -1, -1, 1000]; // TODO 左上角退出点击框
+// 主线剧情：连续未识别时左右点击屏幕让角色移动，把屏幕外/被遮挡的目标显示出来
+const mainStoryMoveLeft = [center, 1280, 720, 178, 260, 433, 492, 1000];
+const mainStoryMoveRight = [center, 1280, 720, 950, 250, 1162, 507, 1000];
+// 主线剧情：移动后仍未识别时点击左上角退出，回到庭院重新进入主线
+const mainStoryExit = [center, 1280, 720, 16, 15, 65, 69, 1000];
 
-// 命中任意取点后复位连续未识别计数与移动标记
+// 命中任意取点后复位连续未识别计数与移动状态
 const resetMainStoryIdle = () => {
 	mainStoryIdleCount = 0;
-	mainStoryMoved = false;
+	mainStoryMoveStage = 0;
+	mainStoryMoveStep = 0;
+	mainStoryNextActionTime = 0;
 };
 
 export class Func696 implements IFuncOrigin {
@@ -307,28 +314,49 @@ export class Func696 implements IFuncOrigin {
 			console.log(`主线剧情: 找到大眼睛，坐标(${point.x}, ${point.y})`);
 			return true;
 		}
-		// 连续多次未命中任何剧情内取点：先左右点击屏幕移动角色找目标，移动后仍未识别则左上角退出重进
-		mainStoryIdleCount++;
-		if (mainStoryIdleCount >= mainStoryIdleThreshold) {
-			mainStoryIdleCount = 0;
-			if (!mainStoryMoved) {
-				mainStoryMoved = true;
-				if (mainStoryMoveLeft[3] >= 0 && mainStoryMoveRight[3] >= 0) {
-					thisScript.regionClick([mainStoryMoveLeft, mainStoryMoveRight]);
-					console.log('主线剧情: 连续未识别，左右点击屏幕移动角色');
-				} else {
-					console.log('主线剧情: 连续未识别，左右移动点击框未配置');
-				}
-			} else {
-				resetMainStoryIdle();
-				mainStoryEntered = false;
-				if (mainStoryExit[3] >= 0) {
-					thisScript.regionClick([mainStoryExit]);
-					console.log('主线剧情: 移动后仍未识别，点击左上角退出重新进入');
-				} else {
-					console.log('主线剧情: 移动后仍未识别，左上角退出点击框未配置');
-				}
+		// 连续5次未命中任何剧情内取点：左点2次(间隔3秒) → 等3秒 → 右点4次(间隔3秒) → 左上角退出重进
+		// 3秒等待不阻塞主循环，期间每轮仍先执行上方识别，命中目标即立即点击并复位移动状态
+		const now = new Date().getTime();
+		if (mainStoryMoveStage === 0) {
+			mainStoryIdleCount++;
+			if (mainStoryIdleCount < mainStoryIdleThreshold) {
+				return false;
 			}
+			mainStoryMoveStage = 1;
+			mainStoryMoveStep = 1;
+			mainStoryNextActionTime = now + mainStoryMoveInterval;
+			thisScript.regionClick([mainStoryMoveLeft]);
+			console.log(`主线剧情: 连续${mainStoryIdleThreshold}次未识别，左移点击 1/${mainStoryMoveLeftTimes}`);
+			return false;
+		}
+		if (now < mainStoryNextActionTime) {
+			return false;
+		}
+		mainStoryNextActionTime = now + mainStoryMoveInterval;
+		if (mainStoryMoveStage === 1) {
+			if (mainStoryMoveStep < mainStoryMoveLeftTimes) {
+				mainStoryMoveStep++;
+				thisScript.regionClick([mainStoryMoveLeft]);
+				console.log(`主线剧情: 左移点击 ${mainStoryMoveStep}/${mainStoryMoveLeftTimes}`);
+			} else {
+				// 左移2次后等待3秒仍未命中，改为右移4次
+				mainStoryMoveStage = 2;
+				mainStoryMoveStep = 1;
+				thisScript.regionClick([mainStoryMoveRight]);
+				console.log(`主线剧情: 左移后仍未识别，右移点击 1/${mainStoryMoveRightTimes}`);
+			}
+			return false;
+		}
+		if (mainStoryMoveStep < mainStoryMoveRightTimes) {
+			mainStoryMoveStep++;
+			thisScript.regionClick([mainStoryMoveRight]);
+			console.log(`主线剧情: 右移点击 ${mainStoryMoveStep}/${mainStoryMoveRightTimes}`);
+		} else {
+			// 右移4次后仍未命中，点击左上角退出并复位，回到庭院重新进入主线
+			resetMainStoryIdle();
+			mainStoryEntered = false;
+			thisScript.regionClick([mainStoryExit]);
+			console.log('主线剧情: 移动后仍未识别，点击左上角退出重新进入');
 		}
 		return false;
 	}
