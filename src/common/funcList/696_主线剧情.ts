@@ -202,8 +202,22 @@ const initMainStoryColors = (thisScript: Script) => {
 };
 
 // 入口门控状态：仅识别到庭院入口并点击进入后才触发其余剧情内取点
+const mainStoryIdleThreshold = 10;
 let mainStoryEntered = false;
 let mainStoryIdleCount = 0;
+let mainStoryMoved = false;
+
+// 主线剧情：连续未识别时左右点击屏幕让角色移动，把屏幕外/被遮挡的目标显示出来（点击框待提供后校准）
+const mainStoryMoveLeft = [left, 1280, 720, -1, -1, -1, -1, 1000]; // TODO 左移点击框
+const mainStoryMoveRight = [right, 1280, 720, -1, -1, -1, -1, 1000]; // TODO 右移点击框
+// 主线剧情：移动后仍未识别时点击左上角退出，回到庭院重新进入主线（点击框待提供后校准）
+const mainStoryExit = [left, 1280, 720, -1, -1, -1, -1, 1000]; // TODO 左上角退出点击框
+
+// 命中任意取点后复位连续未识别计数与移动标记
+const resetMainStoryIdle = () => {
+	mainStoryIdleCount = 0;
+	mainStoryMoved = false;
+};
 
 export class Func696 implements IFuncOrigin {
 	id = 696;
@@ -222,17 +236,17 @@ export class Func696 implements IFuncOrigin {
 			if (point) {
 				thisScript.regionClick([[point.x, point.y, point.x + 3, point.y + 3, 1000]]);
 				mainStoryEntered = true;
-				mainStoryIdleCount = 0;
+				resetMainStoryIdle();
 				console.log(`主线剧情: 找到入口三点，坐标(${point.x}, ${point.y})`);
 				return true;
 			}
 			return false;
 		}
-		mainStoryIdleCount = 0;
 		// 已进入主线剧情：以下各取点相互独立、无先后顺序，识别到哪个就点哪个
 		// 1 剧情内三点
 		let point = thisScript.findMultiColor('主线剧情_剧情内三点');
 		if (point) {
+			resetMainStoryIdle();
 			thisScript.regionClick([[point.x, point.y, point.x + 3, point.y + 3, 1000]]);
 			console.log(`主线剧情: 找到剧情内三点，坐标(${point.x}, ${point.y})`);
 			return true;
@@ -240,6 +254,7 @@ export class Func696 implements IFuncOrigin {
 		// 2 跳过按钮
 		point = thisScript.findMultiColor('主线剧情_跳过');
 		if (point) {
+			resetMainStoryIdle();
 			thisScript.regionClick([[point.x, point.y, point.x + 45, point.y + 22, 1000]]);
 			console.log(`主线剧情: 找到跳过按钮，坐标(${point.x}, ${point.y})`);
 			return true;
@@ -247,6 +262,7 @@ export class Func696 implements IFuncOrigin {
 		// 3 问号
 		point = thisScript.findMultiColor('主线剧情_问号');
 		if (point) {
+			resetMainStoryIdle();
 			thisScript.regionClick([[point.x, point.y, point.x + 3, point.y + 3, 1000]]);
 			console.log(`主线剧情: 找到问号，坐标(${point.x}, ${point.y})`);
 			return true;
@@ -254,6 +270,7 @@ export class Func696 implements IFuncOrigin {
 		// 4 挑战按钮
 		point = thisScript.findMultiColor('主线剧情_挑战');
 		if (point) {
+			resetMainStoryIdle();
 			thisScript.regionClick([[point.x - 25, point.y - 10, point.x + 45, point.y + 75, 1000]]);
 			console.log(`主线剧情: 找到挑战按钮，坐标(${point.x}, ${point.y})`);
 			return true;
@@ -261,6 +278,7 @@ export class Func696 implements IFuncOrigin {
 		// 5 弹幕发送页面
 		point = thisScript.findMultiColor('主线剧情_弹幕');
 		if (point) {
+			resetMainStoryIdle();
 			thisScript.regionClick([[1183, 36, 1242, 78, 1000]]);
 			console.log(`主线剧情: 找到弹幕发送页面，坐标(${point.x}, ${point.y})`);
 			return true;
@@ -268,6 +286,7 @@ export class Func696 implements IFuncOrigin {
 		// 6 式神介绍页面
 		point = thisScript.findMultiColor('主线剧情_式神介绍');
 		if (point) {
+			resetMainStoryIdle();
 			thisScript.regionClick([[545, 230, 1000, 500, 1000]]);
 			console.log(`主线剧情: 找到式神介绍页面，坐标(${point.x}, ${point.y})`);
 			return true;
@@ -275,6 +294,7 @@ export class Func696 implements IFuncOrigin {
 		// 7 跳过弹窗
 		point = thisScript.findMultiColor('主线剧情_跳过弹窗');
 		if (point) {
+			resetMainStoryIdle();
 			thisScript.regionClick([[683, 439, 876, 484, 1000]]);
 			console.log(`主线剧情: 找到跳过弹窗，坐标(${point.x}, ${point.y})`);
 			return true;
@@ -282,15 +302,33 @@ export class Func696 implements IFuncOrigin {
 		// 8 大眼睛
 		point = thisScript.findMultiColor('主线剧情_大眼睛');
 		if (point) {
+			resetMainStoryIdle();
 			thisScript.regionClick([[point.x - 30, point.y - 30, point.x + 30, point.y + 30, 1000]]);
 			console.log(`主线剧情: 找到大眼睛，坐标(${point.x}, ${point.y})`);
 			return true;
 		}
-		// 连续多次未命中任何剧情内取点，认为剧情已结束，复位入口标志以便重新从庭院进入
+		// 连续多次未命中任何剧情内取点：先左右点击屏幕移动角色找目标，移动后仍未识别则左上角退出重进
 		mainStoryIdleCount++;
-		if (mainStoryIdleCount >= 10) {
-			mainStoryEntered = false;
+		if (mainStoryIdleCount >= mainStoryIdleThreshold) {
 			mainStoryIdleCount = 0;
+			if (!mainStoryMoved) {
+				mainStoryMoved = true;
+				if (mainStoryMoveLeft[3] >= 0 && mainStoryMoveRight[3] >= 0) {
+					thisScript.regionClick([mainStoryMoveLeft, mainStoryMoveRight]);
+					console.log('主线剧情: 连续未识别，左右点击屏幕移动角色');
+				} else {
+					console.log('主线剧情: 连续未识别，左右移动点击框未配置');
+				}
+			} else {
+				resetMainStoryIdle();
+				mainStoryEntered = false;
+				if (mainStoryExit[3] >= 0) {
+					thisScript.regionClick([mainStoryExit]);
+					console.log('主线剧情: 移动后仍未识别，点击左上角退出重新进入');
+				} else {
+					console.log('主线剧情: 移动后仍未识别，左上角退出点击框未配置');
+				}
+			}
 		}
 		return false;
 	}
