@@ -302,13 +302,7 @@ export class Func696 implements IFuncOrigin {
 			console.log(`主线剧情: 找到跳过弹窗，坐标(${point.x}, ${point.y})`);
 			return true;
 		}
-		// 场景门控：仅识别到主线场景时才进行后续取点与左右移动/退出，战斗页等其它场景不触发
-		if (!thisScript.findMultiColor('主线剧情_场景')) {
-			resetMainStoryIdle();
-			return false;
-		}
-		// 以下各取点相互独立、无先后顺序，识别到哪个就点哪个
-		// 0 庭院入口三点
+		// 0 庭院入口三点：位于庭院场景，此时还不满足主线场景判定，需放在场景门控之前
 		point = thisScript.findMultiColor('主线剧情_三点');
 		if (point) {
 			resetMainStoryIdle();
@@ -316,6 +310,12 @@ export class Func696 implements IFuncOrigin {
 			console.log(`主线剧情: 找到入口三点，坐标(${point.x}, ${point.y})`);
 			return true;
 		}
+		// 场景门控：仅识别到主线场景时才进行后续取点与左右移动/退出，战斗页等其它场景不触发
+		if (!thisScript.findMultiColor('主线剧情_场景')) {
+			resetMainStoryIdle();
+			return false;
+		}
+		// 以下各取点相互独立、无先后顺序，识别到哪个就点哪个
 		// 1 剧情内三点
 		point = thisScript.findMultiColor('主线剧情_剧情内三点');
 		if (point) {
