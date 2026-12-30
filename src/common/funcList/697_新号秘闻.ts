@@ -26,15 +26,13 @@ export class Func697 implements IFuncOrigin {
 	}, { // 1 秘闻对话：部分秘闻点击右下角挑战后出现，识别到后每隔1秒随机点击给定区域
 		desc: [1280, 720,
 			[
-				[center, 331, 62, 0x29282e],
-				[center, 636, 26, 0x38373e],
-				[right, 935, 62, 0x2a292f],
-				[right, 1177, 196, 0xaaa391],
-				[right, 1177, 218, 0x522f17],
-				[right, 1177, 239, 0x8c795f],
+				[center, 414, 56, 0x302f34],
+				[center, 634, 27, 0x36353c],
+				[right, 920, 60, 0x29282e],
+				[center, 494, 706, 0x000000],
+				[right, 731, 707, 0x000000],
 				[right, 1178, 119, 0x9f918f],
-				[center, 449, 707, 0x000000],
-				[right, 963, 706, 0x000000],
+				[right, 1177, 216, 0x522f17],
 			]
 		],
 		oper: [
