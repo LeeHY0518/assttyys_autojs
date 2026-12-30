@@ -18,11 +18,11 @@ const mainStoryColors: IMultiFindColorsOrigin = {
 		desc: [[
 			1280, 720,
 			[
-				[center, 519, 282, 0xd7d1cc],
-				[center, 532, 282, 0xd8d1cc],
-				[center, 545, 282, 0xdccfd0],
-				[center, 526, 256, 0xffffff],
-				[center, 536, 307, 0xffffff],
+				[right, 862, 243, 0xdbced3],
+				[right, 875, 243, 0xdcd2d5],
+				[right, 888, 243, 0xdbcdd6],
+				[right, 868, 216, 0xeee9e0],
+				[right, 884, 267, 0xe7e5db],
 			]
 		]]
 	},
