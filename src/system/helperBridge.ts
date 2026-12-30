@@ -40,6 +40,12 @@ export class helperBridge implements IhelperBridge {
 	helper = null;
 	helperPoly = {};
 	getHelper(dw: number, dh: number) {
+		if (typeof dw !== 'number' || typeof dh !== 'number' || isNaN(dw) || isNaN(dh)) {
+			console.error(`helperBridge.getHelper 参数异常: dw=${dw}, dh=${dh}，回退到${devWidth}x${devHeight}`);
+			console.error($debug.getStackTrace(new Error('getHelper 参数异常')));
+			dw = devWidth;
+			dh = devHeight;
+		}
 		if (!this.helperPoly[dw + '_' + dh]) {
 			this.helperPoly[dw + '_' + dh] = com.scriptlib.AnchorGraphicHelper.Create(runtime, dw, dh, 0, 0, screenWidth - 1, screenHeight - 1);
 			console.log(`初始化helper:[${dw}, ${dh}]:${this.helperPoly[dw + '_' + dh]}`);
