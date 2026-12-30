@@ -9,15 +9,6 @@ export class Func697 implements IFuncOrigin {
 	id = 697;
 	name = '新号秘闻';
 	desc = '新号秘闻：点击右下角挑战，部分秘闻出现对话时每隔1秒随机点击对话区域';
-	config = [{
-		desc: '',
-		config: [{
-			name: 'next_scheme',
-			desc: '下一个方案',
-			type: 'scheme',
-			default: '__停止脚本__',
-		}]
-	}];
 	operator: IFuncOperatorOrigin[] = [{
 		// 0 普通秘闻
 		desc: [1280, 720,
@@ -51,7 +42,6 @@ export class Func697 implements IFuncOrigin {
 		]
 	},];
 	operatorFunc(thisScript: Script, thisOperator: IFuncOperator[]): boolean {
-		const thisconf = thisScript.scheme.config['697'];
 		// 秘闻对话：部分秘闻点击挑战后出现，识别到后每隔1秒随机点击给定区域
 		if (thisScript.oper({
 			id: 697,
@@ -60,23 +50,12 @@ export class Func697 implements IFuncOrigin {
 		})) {
 			return true;
 		}
-		let curCnt = 0;
-		const maxCount = 3;
-		while (thisScript.oper({
+		if (thisScript.oper({
 			id: 697,
 			name: '新号秘闻_挑战',
 			operator: [thisOperator[0]]
-		}, 0)) {
-			curCnt++;
+		})) {
 			thisScript.keepScreen(false);
-			if (curCnt >= maxCount) {
-				thisScript.myToast(`连续执行${maxCount}次挑战后未开始，脚本自动停止`);
-				thisScript.rerun(thisconf.next_scheme);
-				sleep(2000);
-				return false;
-			}
-		}
-		if (curCnt) {
 			return true;
 		}
 		return false;
