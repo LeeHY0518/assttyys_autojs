@@ -19,34 +19,7 @@ export class Func697 implements IFuncOrigin {
 		}]
 	}];
 	operator: IFuncOperatorOrigin[] = [{
-		// 0 挑战按钮（通用）
-		desc: [1280, 720,
-			[
-				[right, 1011, 595, 0xe3d7c2],
-				[right, 1012, 668, 0xe7dac3],
-				[right, 964, 591, 0x543825],
-				[right, 1149, 585, 0x5b3d2d],
-				[right, 1188, 588, 0xe2d5c1],
-				[right, 1153, 679, 0x392418],
-			]
-		],
-		oper: [
-			[center, 1280, 720, 1148, 602, 1235, 663, 1000],
-		]
-	}, { // 1 御灵
-		desc: [1280, 720,
-			[
-				[right, 1059, 583, 0x5d402e],
-				[right, 1095, 592, 0xe1d6c0],
-				[right, 1140, 586, 0x553b2c],
-				[right, 1056, 673, 0x392318],
-				[right, 1100, 676, 0xe3d9c2],
-			]
-		],
-		oper: [
-			[center, 1280, 720, 1055, 595, 1143, 669, 1000],
-		]
-	}, { // 2 普通秘闻
+		// 0 普通秘闻
 		desc: [1280, 720,
 			[
 				[right, 1056, 566, 0x533522],
@@ -59,7 +32,7 @@ export class Func697 implements IFuncOrigin {
 		oper: [
 			[center, 1280, 720, 1052, 568, 1153, 648, 1000],
 		]
-	}, { // 3 秘闻对话：部分秘闻点击右下角挑战后出现，识别到后每隔1秒随机点击给定区域
+	}, { // 1 秘闻对话：部分秘闻点击右下角挑战后出现，识别到后每隔1秒随机点击给定区域
 		desc: [1280, 720,
 			[
 				[center, 331, 62, 0x29282e],
@@ -83,7 +56,7 @@ export class Func697 implements IFuncOrigin {
 		if (thisScript.oper({
 			id: 697,
 			name: '新号秘闻_对话',
-			operator: [thisOperator[3]],
+			operator: [thisOperator[1]],
 		})) {
 			return true;
 		}
@@ -92,7 +65,7 @@ export class Func697 implements IFuncOrigin {
 		while (thisScript.oper({
 			id: 697,
 			name: '新号秘闻_挑战',
-			operator: [thisOperator[0], thisOperator[1], thisOperator[2]]
+			operator: [thisOperator[0]]
 		}, 0)) {
 			curCnt++;
 			thisScript.keepScreen(false);
