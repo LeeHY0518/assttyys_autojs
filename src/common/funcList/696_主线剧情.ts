@@ -225,15 +225,29 @@ const resetMainStoryIdle = () => {
 	mainStoryNextActionTime = 0;
 };
 
+// 点击框需先按当前分辨率转换为 [x1, y1, x2, y2, 延时] 再传给 regionClick（与框架 regionClickTrans 一致）
+let mainStoryMoveLeftTransed: number[] = [];
+let mainStoryMoveRightTransed: number[] = [];
+let mainStoryExitTransed: number[] = [];
+
+const initMainStoryOpers = (thisScript: Script) => {
+	mainStoryMoveLeftTransed = thisScript.helperBridge.regionClickTrans([...mainStoryMoveLeft])[0];
+	mainStoryMoveRightTransed = thisScript.helperBridge.regionClickTrans([...mainStoryMoveRight])[0];
+	mainStoryExitTransed = thisScript.helperBridge.regionClickTrans([...mainStoryExit])[0];
+	// 暂停再启用会重建 multiFindColors，此时一并复位本功能的移动状态
+	resetMainStoryIdle();
+};
+
 export class Func696 implements IFuncOrigin {
 	id = 696;
 	name = '主线剧情';
 	desc = '自动推进主线剧情：识别剧情界面后点击对话/继续/跳过，遇到战斗时按方案后续功能处理';
 	operator: IFuncOperatorOrigin[] = [];
 	operatorFunc(thisScript: Script, _thisOperator: IFuncOperator[]): boolean {
-		// 首次运行时将本功能专用取点做分辨率转换后注入，复用框架 findMultiColor 的查找/绘制逻辑
+		// 首次运行时将本功能专用取点与点击框做分辨率转换后注入，复用框架 findMultiColor 的查找/绘制逻辑
 		if (!thisScript.multiFindColors['主线剧情_三点']) {
 			Object.assign(thisScript.multiFindColors, initMainStoryColors(thisScript));
+			initMainStoryOpers(thisScript);
 		}
 		// 以下各取点相互独立、无先后顺序，识别到哪个就点哪个
 		// 0 庭院入口三点
@@ -319,7 +333,7 @@ export class Func696 implements IFuncOrigin {
 			mainStoryMoveStage = 1;
 			mainStoryMoveStep = 1;
 			mainStoryNextActionTime = now + mainStoryMoveInterval;
-			thisScript.regionClick([mainStoryMoveLeft]);
+			thisScript.regionClick([mainStoryMoveLeftTransed]);
 			console.log(`主线剧情: 连续${mainStoryIdleThreshold}次未识别，左移点击 1/${mainStoryMoveLeftTimes}`);
 			return false;
 		}
@@ -330,25 +344,25 @@ export class Func696 implements IFuncOrigin {
 		if (mainStoryMoveStage === 1) {
 			if (mainStoryMoveStep < mainStoryMoveLeftTimes) {
 				mainStoryMoveStep++;
-				thisScript.regionClick([mainStoryMoveLeft]);
+				thisScript.regionClick([mainStoryMoveLeftTransed]);
 				console.log(`主线剧情: 左移点击 ${mainStoryMoveStep}/${mainStoryMoveLeftTimes}`);
 			} else {
 				// 左移2次后等待3秒仍未命中，改为右移4次
 				mainStoryMoveStage = 2;
 				mainStoryMoveStep = 1;
-				thisScript.regionClick([mainStoryMoveRight]);
+				thisScript.regionClick([mainStoryMoveRightTransed]);
 				console.log(`主线剧情: 左移后仍未识别，右移点击 1/${mainStoryMoveRightTimes}`);
 			}
 			return false;
 		}
 		if (mainStoryMoveStep < mainStoryMoveRightTimes) {
 			mainStoryMoveStep++;
-			thisScript.regionClick([mainStoryMoveRight]);
+			thisScript.regionClick([mainStoryMoveRightTransed]);
 			console.log(`主线剧情: 右移点击 ${mainStoryMoveStep}/${mainStoryMoveRightTimes}`);
 		} else {
 			// 右移4次后仍未命中，点击左上角退出并复位，回到庭院重新识别入口
 			resetMainStoryIdle();
-			thisScript.regionClick([mainStoryExit]);
+			thisScript.regionClick([mainStoryExitTransed]);
 			console.log('主线剧情: 移动后仍未识别，点击左上角退出重新进入');
 		}
 		return false;
