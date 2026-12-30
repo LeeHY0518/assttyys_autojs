@@ -201,12 +201,11 @@ const initMainStoryColors = (thisScript: Script) => {
 	return result;
 };
 
-// 入口门控状态：仅识别到庭院入口并点击进入后才触发其余剧情内取点
+// 连续未识别移动找回状态
 const mainStoryIdleThreshold = 5;
 const mainStoryMoveInterval = 3000;
 const mainStoryMoveLeftTimes = 2;
 const mainStoryMoveRightTimes = 4;
-let mainStoryEntered = false;
 let mainStoryIdleCount = 0;
 let mainStoryMoveStage = 0; // 0 未开始移动, 1 左移, 2 右移
 let mainStoryMoveStep = 0;
@@ -236,22 +235,17 @@ export class Func696 implements IFuncOrigin {
 		if (!thisScript.multiFindColors['主线剧情_三点']) {
 			Object.assign(thisScript.multiFindColors, initMainStoryColors(thisScript));
 		}
-		// 未进入主线剧情前只识别庭院入口三点，识别到并点击进入后才允许后续取点
-		if (!mainStoryEntered) {
-			// 0 庭院入口三点
-			const point = thisScript.findMultiColor('主线剧情_三点');
-			if (point) {
-				thisScript.regionClick([[point.x, point.y, point.x + 3, point.y + 3, 1000]]);
-				mainStoryEntered = true;
-				resetMainStoryIdle();
-				console.log(`主线剧情: 找到入口三点，坐标(${point.x}, ${point.y})`);
-				return true;
-			}
-			return false;
+		// 以下各取点相互独立、无先后顺序，识别到哪个就点哪个
+		// 0 庭院入口三点
+		let point = thisScript.findMultiColor('主线剧情_三点');
+		if (point) {
+			resetMainStoryIdle();
+			thisScript.regionClick([[point.x, point.y, point.x + 3, point.y + 3, 1000]]);
+			console.log(`主线剧情: 找到入口三点，坐标(${point.x}, ${point.y})`);
+			return true;
 		}
-		// 已进入主线剧情：以下各取点相互独立、无先后顺序，识别到哪个就点哪个
 		// 1 剧情内三点
-		let point = thisScript.findMultiColor('主线剧情_剧情内三点');
+		point = thisScript.findMultiColor('主线剧情_剧情内三点');
 		if (point) {
 			resetMainStoryIdle();
 			thisScript.regionClick([[point.x, point.y, point.x + 3, point.y + 3, 1000]]);
@@ -352,9 +346,8 @@ export class Func696 implements IFuncOrigin {
 			thisScript.regionClick([mainStoryMoveRight]);
 			console.log(`主线剧情: 右移点击 ${mainStoryMoveStep}/${mainStoryMoveRightTimes}`);
 		} else {
-			// 右移4次后仍未命中，点击左上角退出并复位，回到庭院重新进入主线
+			// 右移4次后仍未命中，点击左上角退出并复位，回到庭院重新识别入口
 			resetMainStoryIdle();
-			mainStoryEntered = false;
 			thisScript.regionClick([mainStoryExit]);
 			console.log('主线剧情: 移动后仍未识别，点击左上角退出重新进入');
 		}
