@@ -1,5 +1,4 @@
 import { IFuncOrigin, IFuncOperatorOrigin, IFuncOperator } from '@/interface/IFunc';
-import { IMultiFindColorsOrigin } from '@/interface/IMultiColor';
 import { Script } from '@/system/script';
 
 // const normal = -1; //定义常量
@@ -10,12 +9,19 @@ const right = 2;
 // 主线剧情：剧情界面公共扫描区域（问号、跳过、挑战按钮等共用）
 const mainStoryRegion: [number, number, number, number, number, number, number] = [center, 1280, 720, 0, 131, 1279, 616];
 
+// 主线剧情：取点定义（desc 为单组 [宽, 高, 点集]，与其它功能文件格式一致，便于 VS Code 插件识别并显示截图预览）
+type MainStoryColor = {
+	region: [number, number, number, number, number, number, number];
+	similar?: number;
+	desc: [number, number, [number, number, number, number][]];
+};
+
 // 主线剧情：全部动态取点内聚在 696 内，不写入公共 multiFindColors.ts
-const mainStoryColors: IMultiFindColorsOrigin = {
+const mainStoryColors: { [key: string]: MainStoryColor } = {
 	// 主线剧情：场景判定，命中说明当前在主线场景内；战斗页等其它场景不触发后续取点与左右移动/退出
 	'主线剧情_场景': {
 		region: [center, 1280, 720, 0, 0, 1280, 720],
-		desc: [[
+		desc: [
 			1280, 720,
 			[
 				[left, 20, 42, 0x211a0f],
@@ -28,13 +34,13 @@ const mainStoryColors: IMultiFindColorsOrigin = {
 				[left, 115, 40, 0x7a714f],
 				[left, 124, 40, 0x978b5f],
 			]
-		]]
+		]
 	},
 
 	// 主线剧情：庭院中主线剧情入口（式神头上的三点），位置随式神不同，需在区域内动态找色
 	'主线剧情_三点': {
 		region: [center, 1280, 720, 795, 110, 946, 377],
-		desc: [[
+		desc: [
 			1280, 720,
 			[
 				[right, 862, 243, 0xdbced3],
@@ -43,32 +49,35 @@ const mainStoryColors: IMultiFindColorsOrigin = {
 				[right, 868, 216, 0xeee9e0],
 				[right, 884, 267, 0xe7e5db],
 			]
-		]]
+		]
 	},
 
-	// 主线剧情：进入主线后的三点按钮，desc 多组之间为 OR 关系（findMultiColor 依次尝试，任一组命中即返回）
+	// 主线剧情：进入主线后的三点按钮（第一组取点）
 	'主线剧情_剧情内三点': {
 		region: mainStoryRegion,
 		desc: [
+			1280, 720,
 			[
-				1280, 720,
-				[
-					[center, 519, 282, 0xd7d1cc],
-					[center, 532, 282, 0xd8d1cc],
-					[center, 545, 282, 0xdccfd0],
-					[center, 526, 256, 0xffffff],
-					[center, 536, 307, 0xffffff],
-				]
-			],
+				[center, 519, 282, 0xd7d1cc],
+				[center, 532, 282, 0xd8d1cc],
+				[center, 545, 282, 0xdccfd0],
+				[center, 526, 256, 0xffffff],
+				[center, 536, 307, 0xffffff],
+			]
+		]
+	},
+
+	// 主线剧情：进入主线后的三点按钮（第二组取点，与第一组为 OR 关系）
+	'主线剧情_剧情内三点_2': {
+		region: mainStoryRegion,
+		desc: [
+			1280, 720,
 			[
-				1280, 720,
-				[
-					[right, 744, 231, 0xded3cb],
-					[right, 757, 231, 0xded5d1],
-					[right, 770, 232, 0xe3d5d7],
-					[right, 777, 215, 0xffffff],
-					[right, 737, 248, 0xffffff],
-				]
+				[right, 744, 231, 0xded3cb],
+				[right, 757, 231, 0xded5d1],
+				[right, 770, 232, 0xe3d5d7],
+				[right, 777, 215, 0xffffff],
+				[right, 737, 248, 0xffffff],
 			]
 		]
 	},
@@ -76,7 +85,7 @@ const mainStoryColors: IMultiFindColorsOrigin = {
 	// 主线剧情：剧情界面中的问号按钮，使用公共扫描区域动态找色
 	'主线剧情_问号': {
 		region: mainStoryRegion,
-		desc: [[
+		desc: [
 			1280, 720,
 			[
 				[left, 228, 418, 0xdcd1cb],
@@ -87,13 +96,13 @@ const mainStoryColors: IMultiFindColorsOrigin = {
 				[left, 252, 407, 0xffffff],
 				[left, 214, 442, 0xffffff],
 			]
-		]]
+		]
 	},
 
 	// 主线剧情：点击问号后出现对话，识别到「跳过」按钮直接点击，使用公共扫描区域动态找色
 	'主线剧情_跳过': {
 		region: mainStoryRegion,
-		desc: [[
+		desc: [
 			1280, 720,
 			[
 				[right, 849, 565, 0xe3d7c2],
@@ -105,13 +114,13 @@ const mainStoryColors: IMultiFindColorsOrigin = {
 				[right, 886, 567, 0xeadeca],
 				[right, 888, 580, 0xf4e8d3],
 			]
-		]]
+		]
 	},
 
 	// 主线剧情：挑战按钮，使用公共扫描区域动态找色
 	'主线剧情_挑战': {
 		region: mainStoryRegion,
-		desc: [[
+		desc: [
 			1280, 720,
 			[
 				[right, 867, 297, 0x442618],
@@ -125,13 +134,13 @@ const mainStoryColors: IMultiFindColorsOrigin = {
 				[right, 882, 313, 0xe5c65f],
 				[right, 848, 346, 0xd2cbf2],
 			]
-		]]
+		]
 	},
 
 	// 主线剧情：庭院里弹出的阴阳师获取页面，识别到后点击右上角给定区域（不在主线场景内，需放在场景门控之前）
 	'主线剧情_阴阳师获取': {
 		region: [center, 1280, 720, 0, 0, 1280, 720],
-		desc: [[
+		desc: [
 			1280, 720,
 			[
 				[center, 357, 59, 0xe5eded],
@@ -144,13 +153,13 @@ const mainStoryColors: IMultiFindColorsOrigin = {
 				[right, 1169, 109, 0x892b59],
 				[right, 1168, 95, 0xe8d4cf],
 			]
-		]]
+		]
 	},
 
 	// 主线剧情：庭院里面的跳过按钮，识别到后点击给定区域（不在主线场景内，需放在场景门控之前）
 	'主线剧情_庭院跳过': {
 		region: [center, 1280, 720, 0, 0, 1280, 720],
-		desc: [[
+		desc: [
 			1280, 720,
 			[
 				[right, 840, 575, 0x34384d],
@@ -162,13 +171,13 @@ const mainStoryColors: IMultiFindColorsOrigin = {
 				[right, 875, 570, 0xe9ddc9],
 				[right, 885, 576, 0xf1e5d0],
 			]
-		]]
+		]
 	},
 
 	// 主线剧情：弹幕发送页面，识别到后点击右上角给定区域
 	'主线剧情_弹幕': {
 		region: [center, 1280, 720, 0, 0, 1280, 720],
-		desc: [[
+		desc: [
 			1280, 720,
 			[
 				[left, 81, 38, 0x190d0c],
@@ -179,13 +188,13 @@ const mainStoryColors: IMultiFindColorsOrigin = {
 				[right, 980, 684, 0xe9b05e],
 				[right, 1050, 683, 0xe9b05e],
 			]
-		]]
+		]
 	},
 
 	// 主线剧情：式神介绍页面，识别到后点击给定区域
 	'主线剧情_式神介绍': {
 		region: [center, 1280, 720, 0, 0, 1280, 720],
-		desc: [[
+		desc: [
 			1280, 720,
 			[
 				[left, 39, 31, 0x3f392f],
@@ -197,13 +206,13 @@ const mainStoryColors: IMultiFindColorsOrigin = {
 				[right, 1256, 36, 0x1c2017],
 				[left, 283, 115, 0xafa794],
 			]
-		]]
+		]
 	},
 
 	// 主线剧情：点击右上角跳过出现的弹窗，识别到后点击给定区域
 	'主线剧情_跳过弹窗': {
 		region: [center, 1280, 720, 0, 0, 1280, 720],
-		desc: [[
+		desc: [
 			1280, 720,
 			[
 				[center, 365, 191, 0x915429],
@@ -215,13 +224,13 @@ const mainStoryColors: IMultiFindColorsOrigin = {
 				[right, 715, 460, 0xedd1ab],
 				[right, 838, 462, 0xefd4ac],
 			]
-		]]
+		]
 	},
 
 	// 主线剧情：大眼睛按钮，动态找色
 	'主线剧情_大眼睛': {
 		region: [center, 1280, 720, 0, 0, 1280, 720],
-		desc: [[
+		desc: [
 			1280, 720,
 			[
 				[right, 641, 186, 0xfbfbfb],
@@ -231,7 +240,7 @@ const mainStoryColors: IMultiFindColorsOrigin = {
 				[right, 645, 164, 0xf4f4f5],
 				[center, 637, 207, 0xf2f4f7],
 			]
-		]]
+		]
 	},
 };
 
@@ -244,9 +253,7 @@ const initMainStoryColors = (thisScript: Script) => {
 			region: [0, 0, thisScript.device.width, thisScript.device.height],
 			desc: []
 		};
-		for (const desc of cfg.desc) {
-			result[key].desc.push(thisScript.helperBridge.helper.GetFindColorArray(desc[0], desc[1], desc[2]));
-		}
+		result[key].desc.push(thisScript.helperBridge.helper.GetFindColorArray(cfg.desc[0], cfg.desc[1], cfg.desc[2]));
 		const region = cfg.region;
 		if (!region || region.length < 7 || region.slice(0, 7).some(v => typeof v !== 'number' || isNaN(v))) {
 			console.error(`主线剧情取点区域异常，已回退全屏: ${key}, region=${JSON.stringify(region)}`);
@@ -369,8 +376,8 @@ export class Func696 implements IFuncOrigin {
 			return false;
 		}
 		// 以下各取点相互独立、无先后顺序，识别到哪个就点哪个
-		// 1 剧情内三点
-		point = thisScript.findMultiColor('主线剧情_剧情内三点');
+		// 1 剧情内三点（两组取点为 OR 关系）
+		point = thisScript.findMultiColor('主线剧情_剧情内三点') || thisScript.findMultiColor('主线剧情_剧情内三点_2');
 		if (point) {
 			resetMainStoryIdle();
 			thisScript.regionClick([[point.x, point.y, point.x + 3, point.y + 3, 1000]]);
