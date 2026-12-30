@@ -240,9 +240,9 @@ let mainStoryMoveRightTransed: number[] = [];
 let mainStoryExitTransed: number[] = [];
 
 const initMainStoryOpers = (thisScript: Script) => {
-	mainStoryMoveLeftTransed = thisScript.helperBridge.regionClickTrans([...mainStoryMoveLeft])[0];
-	mainStoryMoveRightTransed = thisScript.helperBridge.regionClickTrans([...mainStoryMoveRight])[0];
-	mainStoryExitTransed = thisScript.helperBridge.regionClickTrans([...mainStoryExit])[0];
+	mainStoryMoveLeftTransed = thisScript.helperBridge.regionClickTrans([[...mainStoryMoveLeft]])[0];
+	mainStoryMoveRightTransed = thisScript.helperBridge.regionClickTrans([[...mainStoryMoveRight]])[0];
+	mainStoryExitTransed = thisScript.helperBridge.regionClickTrans([[...mainStoryExit]])[0];
 	// 暂停再启用会重建 multiFindColors，此时一并复位本功能的移动状态
 	resetMainStoryIdle();
 };

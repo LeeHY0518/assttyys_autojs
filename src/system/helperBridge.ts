@@ -95,8 +95,9 @@ export class helperBridge implements IhelperBridge {
 			// 否则 GetPoint/Create 会收到 undefined 并直接打断脚本线程
 			const item = oper[i];
 			if (!Array.isArray(item) || item.length < 7 || item.slice(0, 7).some(v => typeof v !== 'number' || isNaN(v))) {
+				const afterSleep = Array.isArray(item) && typeof item[7] === 'number' && !isNaN(item[7]) ? item[7] : 0;
 				console.error(`helperBridge.regionClickTrans 坐标异常，已跳过该项: ${JSON.stringify(item)}`);
-				oper[i] = [-1, -1, -1, -1, ...(Array.isArray(item) ? item.slice(7) : [])];
+				oper[i] = [-1, -1, -1, -1, afterSleep];
 				continue;
 			}
 			if (item[3] === -1) {
@@ -105,8 +106,9 @@ export class helperBridge implements IhelperBridge {
 				const sr = this.getHelper(item[1], item[2]).GetPoint(item[3], item[4], item[0]);
 				const er = this.getHelper(item[1], item[2]).GetPoint(item[5], item[6], item[0]);
 				if (!sr || !er) {
+					const afterSleep = typeof item[7] === 'number' && !isNaN(item[7]) ? item[7] : 0;
 					console.error(`helperBridge.regionClickTrans GetPoint 返回异常，已跳过该项: ${JSON.stringify(item)}`);
-					oper[i] = [-1, -1, -1, -1, ...item.slice(7)];
+					oper[i] = [-1, -1, -1, -1, afterSleep];
 					continue;
 				}
 				oper[i] = [sr.x, sr.y, er.x, er.y, ...item.slice(7)]
@@ -148,7 +150,8 @@ export class helperBridge implements IhelperBridge {
 			}
 
 			// sleep(item[4] + random(baseSleep || 0, randomSleep || 0));
-			const sleepRegion: [number, number] = [item[4] + (baseSleep || 0), item[4] + (baseSleep || 0) + (randomSleep || 0)];
+			const afterSleep = typeof item[4] === 'number' && !isNaN(item[4]) ? item[4] : 0;
+			const sleepRegion: [number, number] = [afterSleep + (baseSleep || 0), afterSleep + (baseSleep || 0) + (randomSleep || 0)];
 			sleep(getNormalRandom(sleepRegion, strHashToNum(device.getAndroidId(), sleepRegion[0], sleepRegion[1])))
 		});
 	}
