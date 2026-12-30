@@ -201,6 +201,10 @@ const initMainStoryColors = (thisScript: Script) => {
 	return result;
 };
 
+// 入口门控状态：仅识别到庭院入口并点击进入后才触发其余剧情内取点
+let mainStoryEntered = false;
+let mainStoryIdleCount = 0;
+
 export class Func696 implements IFuncOrigin {
 	id = 696;
 	name = '主线剧情';
@@ -211,62 +215,82 @@ export class Func696 implements IFuncOrigin {
 		if (!thisScript.multiFindColors['主线剧情_三点']) {
 			Object.assign(thisScript.multiFindColors, initMainStoryColors(thisScript));
 		}
-		// 各识别项相互独立、无先后顺序：识别到哪个就点哪个
-		const rules: { key: string; name: string; click: (point: { x: number; y: number }) => number[] }[] = [
-			{
-				key: '主线剧情_三点',
-				name: '入口三点',
-				click: (point) => [point.x, point.y, point.x + 3, point.y + 3, 1000],
-			},
-			{
-				key: '主线剧情_剧情内三点',
-				name: '剧情内三点',
-				click: (point) => [point.x, point.y, point.x + 3, point.y + 3, 1000],
-			},
-			{
-				key: '主线剧情_跳过',
-				name: '跳过按钮',
-				click: (point) => [point.x, point.y, point.x + 45, point.y + 22, 1000],
-			},
-			{
-				key: '主线剧情_问号',
-				name: '问号',
-				click: (point) => [point.x, point.y, point.x + 3, point.y + 3, 1000],
-			},
-			{
-				key: '主线剧情_挑战',
-				name: '挑战按钮',
-				click: (point) => [point.x - 25, point.y - 10, point.x + 45, point.y + 75, 1000],
-			},
-			{
-				key: '主线剧情_弹幕',
-				name: '弹幕发送页面',
-				click: () => [1183, 36, 1242, 78, 1000],
-			},
-			{
-				key: '主线剧情_式神介绍',
-				name: '式神介绍页面',
-				click: () => [545, 230, 1000, 500, 1000],
-			},
-			{
-				key: '主线剧情_跳过弹窗',
-				name: '跳过弹窗',
-				click: () => [683, 439, 876, 484, 1000],
-			},
-			{
-				key: '主线剧情_大眼睛',
-				name: '大眼睛',
-				click: (point) => [point.x - 30, point.y - 30, point.x + 30, point.y + 30, 1000],
-			},
-			// TODO 后续取点补充后加在这里
-		];
-		for (const rule of rules) {
-			const point = thisScript.findMultiColor(rule.key);
+		// 未进入主线剧情前只识别庭院入口三点，识别到并点击进入后才允许后续取点
+		if (!mainStoryEntered) {
+			// 0 庭院入口三点
+			const point = thisScript.findMultiColor('主线剧情_三点');
 			if (point) {
-				thisScript.regionClick([rule.click(point)]);
-				console.log(`主线剧情: 找到${rule.name}，坐标(${point.x}, ${point.y})`);
+				thisScript.regionClick([[point.x, point.y, point.x + 3, point.y + 3, 1000]]);
+				mainStoryEntered = true;
+				mainStoryIdleCount = 0;
+				console.log(`主线剧情: 找到入口三点，坐标(${point.x}, ${point.y})`);
 				return true;
 			}
+			return false;
+		}
+		mainStoryIdleCount = 0;
+		// 已进入主线剧情：以下各取点相互独立、无先后顺序，识别到哪个就点哪个
+		// 1 剧情内三点
+		let point = thisScript.findMultiColor('主线剧情_剧情内三点');
+		if (point) {
+			thisScript.regionClick([[point.x, point.y, point.x + 3, point.y + 3, 1000]]);
+			console.log(`主线剧情: 找到剧情内三点，坐标(${point.x}, ${point.y})`);
+			return true;
+		}
+		// 2 跳过按钮
+		point = thisScript.findMultiColor('主线剧情_跳过');
+		if (point) {
+			thisScript.regionClick([[point.x, point.y, point.x + 45, point.y + 22, 1000]]);
+			console.log(`主线剧情: 找到跳过按钮，坐标(${point.x}, ${point.y})`);
+			return true;
+		}
+		// 3 问号
+		point = thisScript.findMultiColor('主线剧情_问号');
+		if (point) {
+			thisScript.regionClick([[point.x, point.y, point.x + 3, point.y + 3, 1000]]);
+			console.log(`主线剧情: 找到问号，坐标(${point.x}, ${point.y})`);
+			return true;
+		}
+		// 4 挑战按钮
+		point = thisScript.findMultiColor('主线剧情_挑战');
+		if (point) {
+			thisScript.regionClick([[point.x - 25, point.y - 10, point.x + 45, point.y + 75, 1000]]);
+			console.log(`主线剧情: 找到挑战按钮，坐标(${point.x}, ${point.y})`);
+			return true;
+		}
+		// 5 弹幕发送页面
+		point = thisScript.findMultiColor('主线剧情_弹幕');
+		if (point) {
+			thisScript.regionClick([[1183, 36, 1242, 78, 1000]]);
+			console.log(`主线剧情: 找到弹幕发送页面，坐标(${point.x}, ${point.y})`);
+			return true;
+		}
+		// 6 式神介绍页面
+		point = thisScript.findMultiColor('主线剧情_式神介绍');
+		if (point) {
+			thisScript.regionClick([[545, 230, 1000, 500, 1000]]);
+			console.log(`主线剧情: 找到式神介绍页面，坐标(${point.x}, ${point.y})`);
+			return true;
+		}
+		// 7 跳过弹窗
+		point = thisScript.findMultiColor('主线剧情_跳过弹窗');
+		if (point) {
+			thisScript.regionClick([[683, 439, 876, 484, 1000]]);
+			console.log(`主线剧情: 找到跳过弹窗，坐标(${point.x}, ${point.y})`);
+			return true;
+		}
+		// 8 大眼睛
+		point = thisScript.findMultiColor('主线剧情_大眼睛');
+		if (point) {
+			thisScript.regionClick([[point.x - 30, point.y - 30, point.x + 30, point.y + 30, 1000]]);
+			console.log(`主线剧情: 找到大眼睛，坐标(${point.x}, ${point.y})`);
+			return true;
+		}
+		// 连续多次未命中任何剧情内取点，认为剧情已结束，复位入口标志以便重新从庭院进入
+		mainStoryIdleCount++;
+		if (mainStoryIdleCount >= 10) {
+			mainStoryEntered = false;
+			mainStoryIdleCount = 0;
 		}
 		return false;
 	}
