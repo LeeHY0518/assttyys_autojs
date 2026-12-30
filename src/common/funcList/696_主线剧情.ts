@@ -128,6 +128,25 @@ const mainStoryColors: IMultiFindColorsOrigin = {
 		]]
 	},
 
+	// 主线剧情：庭院里弹出的阴阳师获取页面，识别到后点击右上角给定区域（不在主线场景内，需放在场景门控之前）
+	'主线剧情_阴阳师获取': {
+		region: [center, 1280, 720, 0, 0, 1280, 720],
+		desc: [[
+			1280, 720,
+			[
+				[center, 357, 59, 0xe5eded],
+				[center, 346, 93, 0xd1cae0],
+				[center, 378, 83, 0xd8d5e3],
+				[center, 379, 109, 0xb5abc8],
+				[center, 340, 158, 0xdedee8],
+				[center, 368, 182, 0xcdc5dd],
+				[right, 1169, 79, 0x782d50],
+				[right, 1169, 109, 0x892b59],
+				[right, 1168, 95, 0xe8d4cf],
+			]
+		]]
+	},
+
 	// 主线剧情：弹幕发送页面，识别到后点击右上角给定区域
 	'主线剧情_弹幕': {
 		region: [center, 1280, 720, 0, 0, 1280, 720],
@@ -278,8 +297,16 @@ export class Func696 implements IFuncOrigin {
 			initMainStoryOpers(thisScript);
 		}
 		// 全屏页面判定放在场景门控之前：这些页面左上角可能不显示主线场景 UI
+		// 9 庭院阴阳师获取弹窗
+		let point = thisScript.findMultiColor('主线剧情_阴阳师获取');
+		if (point) {
+			resetMainStoryIdle();
+			thisScript.regionClick([[1147, 73, 1197, 117, 1000]]);
+			console.log(`主线剧情: 找到阴阳师获取页面，坐标(${point.x}, ${point.y})`);
+			return true;
+		}
 		// 5 弹幕发送页面
-		let point = thisScript.findMultiColor('主线剧情_弹幕');
+		point = thisScript.findMultiColor('主线剧情_弹幕');
 		if (point) {
 			resetMainStoryIdle();
 			thisScript.regionClick([[1183, 36, 1242, 78, 1000]]);
