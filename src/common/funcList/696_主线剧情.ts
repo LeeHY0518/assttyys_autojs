@@ -12,6 +12,25 @@ const mainStoryRegion: [number, number, number, number, number, number, number] 
 
 // 主线剧情：全部动态取点内聚在 696 内，不写入公共 multiFindColors.ts
 const mainStoryColors: IMultiFindColorsOrigin = {
+	// 主线剧情：场景判定，命中说明当前在主线场景内；战斗页等其它场景不触发后续取点与左右移动/退出
+	'主线剧情_场景': {
+		region: [center, 1280, 720, 0, 0, 1280, 720],
+		desc: [[
+			1280, 720,
+			[
+				[left, 20, 42, 0x211a0f],
+				[left, 63, 41, 0x2e2216],
+				[left, 115, 19, 0x292010],
+				[left, 112, 59, 0x3b2e14],
+				[left, 42, 32, 0xd6c4a1],
+				[left, 38, 51, 0xd6c4a1],
+				[left, 105, 40, 0x88855b],
+				[left, 115, 40, 0x7a714f],
+				[left, 124, 40, 0x978b5f],
+			]
+		]]
+	},
+
 	// 主线剧情：庭院中主线剧情入口（式神头上的三点），位置随式神不同，需在区域内动态找色
 	'主线剧情_三点': {
 		region: [center, 1280, 720, 795, 110, 946, 377],
@@ -257,6 +276,11 @@ export class Func696 implements IFuncOrigin {
 		if (!thisScript.multiFindColors['主线剧情_三点']) {
 			Object.assign(thisScript.multiFindColors, initMainStoryColors(thisScript));
 			initMainStoryOpers(thisScript);
+		}
+		// 场景门控：仅识别到主线场景时才进行后续取点与左右移动/退出，战斗页等其它场景不触发
+		if (!thisScript.findMultiColor('主线剧情_场景')) {
+			resetMainStoryIdle();
+			return false;
 		}
 		// 以下各取点相互独立、无先后顺序，识别到哪个就点哪个
 		// 0 庭院入口三点
