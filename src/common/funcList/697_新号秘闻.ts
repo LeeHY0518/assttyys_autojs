@@ -57,7 +57,6 @@ export class Func697 implements IFuncOrigin {
 				[center, 494, 706, 0x010101],
 				[right, 844, 706, 0x010101],
 				[center, 566, 548, 0x1d2b2c],
-				[right, 913, 543, 0x273a3c],
 				[right, 678, 562, 0x121d1f],
 				[center, 615, 568, 0x1e2e2f],
 			]
