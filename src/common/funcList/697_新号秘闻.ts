@@ -51,6 +51,20 @@ export class Func697 implements IFuncOrigin {
 		oper: [
 			[center, 1280, 720, 744, 212, 1186, 549, 200],
 		]
+	}, { // 3 虫师战斗结束后对话：虫师战斗结束后出现，识别到后每隔0.2秒随机点击给定区域
+		desc: [1280, 720,
+			[
+				[center, 494, 706, 0x010101],
+				[right, 844, 706, 0x010101],
+				[center, 566, 548, 0x1d2b2c],
+				[right, 913, 543, 0x273a3c],
+				[right, 678, 562, 0x121d1f],
+				[center, 615, 568, 0x1e2e2f],
+			]
+		],
+		oper: [
+			[center, 1280, 720, 718, 262, 1142, 536, 200],
+		]
 	},];
 	operatorFunc(thisScript: Script, thisOperator: IFuncOperator[]): boolean {
 		// 秘闻对话：部分秘闻点击挑战后出现，识别到后每隔0.2秒随机点击给定区域
@@ -66,6 +80,14 @@ export class Func697 implements IFuncOrigin {
 			id: 697,
 			name: '新号秘闻_战斗后对话',
 			operator: [thisOperator[2]],
+		})) {
+			return true;
+		}
+		// 虫师战斗结束后对话：虫师战斗结束后出现，识别到后每隔0.2秒随机点击给定区域
+		if (thisScript.oper({
+			id: 697,
+			name: '新号秘闻_虫师战斗后对话',
+			operator: [thisOperator[3]],
 		})) {
 			return true;
 		}
