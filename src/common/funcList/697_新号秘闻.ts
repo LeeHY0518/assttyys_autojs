@@ -64,6 +64,20 @@ export class Func697 implements IFuncOrigin {
 		oper: [
 			[center, 1280, 720, 718, 262, 1142, 536, 200],
 		]
+	}, { // 4 小白教程：进入挑战后出现的小白教程，识别到后每隔0.2秒随机点击给定区域
+		desc: [1280, 720,
+			[
+				[center, 352, 217, 0x9d804a],
+				[right, 920, 217, 0xa0844e],
+				[right, 893, 438, 0xa68853],
+				[center, 391, 437, 0xa78954],
+				[center, 617, 223, 0x4b3728],
+				[center, 601, 446, 0x473227],
+			]
+		],
+		oper: [
+			[center, 1280, 720, 711, 233, 1084, 518, 200],
+		]
 	},];
 	operatorFunc(thisScript: Script, thisOperator: IFuncOperator[]): boolean {
 		// 秘闻对话：部分秘闻点击挑战后出现，识别到后每隔0.2秒随机点击给定区域
@@ -87,6 +101,14 @@ export class Func697 implements IFuncOrigin {
 			id: 697,
 			name: '新号秘闻_虫师战斗后对话',
 			operator: [thisOperator[3]],
+		})) {
+			return true;
+		}
+		// 小白教程：进入挑战后出现的小白教程，识别到后每隔0.2秒随机点击给定区域
+		if (thisScript.oper({
+			id: 697,
+			name: '新号秘闻_小白教程',
+			operator: [thisOperator[4]],
 		})) {
 			return true;
 		}
