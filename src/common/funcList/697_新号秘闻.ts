@@ -8,7 +8,7 @@ const right = 2;
 export class Func697 implements IFuncOrigin {
 	id = 697;
 	name = '新号秘闻';
-	desc = '新号秘闻：点击右下角挑战，部分秘闻出现对话时每隔1秒随机点击对话区域';
+	desc = '新号秘闻：点击右下角挑战，部分秘闻出现对话时每隔0.2秒随机点击对话区域';
 	operator: IFuncOperatorOrigin[] = [{
 		// 0 普通秘闻
 		desc: [1280, 720,
@@ -23,7 +23,7 @@ export class Func697 implements IFuncOrigin {
 		oper: [
 			[center, 1280, 720, 1052, 568, 1153, 648, 1000],
 		]
-	}, { // 1 秘闻对话：部分秘闻点击右下角挑战后出现，识别到后每隔1秒随机点击给定区域
+	}, { // 1 秘闻对话：部分秘闻点击右下角挑战后出现，识别到后每隔0.2秒随机点击给定区域
 		desc: [1280, 720,
 			[
 				[center, 414, 56, 0x302f34],
@@ -36,9 +36,9 @@ export class Func697 implements IFuncOrigin {
 			]
 		],
 		oper: [
-			[center, 1280, 720, 713, 209, 1086, 485, 1000],
+			[center, 1280, 720, 713, 209, 1086, 485, 200],
 		]
-	}, { // 2 战斗后对话：战斗完后出现，识别到后每隔1秒随机点击给定区域
+	}, { // 2 战斗后对话：战斗完后出现，识别到后每隔0.2秒随机点击给定区域
 		desc: [1280, 720,
 			[
 				[right, 683, 538, 0x241f20],
@@ -49,11 +49,11 @@ export class Func697 implements IFuncOrigin {
 			]
 		],
 		oper: [
-			[center, 1280, 720, 744, 212, 1186, 549, 1000],
+			[center, 1280, 720, 744, 212, 1186, 549, 200],
 		]
 	},];
 	operatorFunc(thisScript: Script, thisOperator: IFuncOperator[]): boolean {
-		// 秘闻对话：部分秘闻点击挑战后出现，识别到后每隔1秒随机点击给定区域
+		// 秘闻对话：部分秘闻点击挑战后出现，识别到后每隔0.2秒随机点击给定区域
 		if (thisScript.oper({
 			id: 697,
 			name: '新号秘闻_对话',
@@ -61,7 +61,7 @@ export class Func697 implements IFuncOrigin {
 		})) {
 			return true;
 		}
-		// 战斗后对话：战斗完后出现，识别到后每隔1秒随机点击给定区域
+		// 战斗后对话：战斗完后出现，识别到后每隔0.2秒随机点击给定区域
 		if (thisScript.oper({
 			id: 697,
 			name: '新号秘闻_战斗后对话',
